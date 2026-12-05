@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dienst · Get things made by verified students</title>
+  <meta name="description" content="Hire verified students for small, fixed-price work. Every job becomes real, reviewed experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. Top menu (public) -->
+  <header class="topbar">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="images/logo-dienst.png" alt="Dienst home" width="427" height="77"></a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="signup.html#login" class="btn btn-outline btn-small">Log in</a>
+        <a href="signup.html" class="btn btn-primary btn-small">Sign up</a>
+      </div>
+
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-text">
+          <span class="eyebrow">Priced in Rupiah · made for Indonesian students</span>
+          <h1>Get things made by<br><span class="accent">verified students.</span></h1>
+          <p class="lead">Every job becomes real, reviewed experience.</p>
+          <div class="hero-actions">
+            <a href="signup.html" class="btn btn-primary">Hire a student <span class="arrow">→</span></a>
+            <a href="signup.html" class="btn btn-outline">Find work</a>
+          </div>
+        </div>
+
+        <!-- Showcase panel: blue glow + floating glass cards (demo data) -->
+        <div class="showcase" aria-hidden="true">
+          <div class="glass glass-student">
+            <div class="row">
+              <div class="avatar" data-student="initials">NR</div>
+              <div>
+                <div class="name" data-student="name">Najwan R.</div>
+                <span class="badge-verified">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-student="badge">Verified student</span>
+                </span>
+              </div>
+            </div>
+            <div class="stats">
+              <div class="stat"><strong><span class="star">★</span> <span data-student="rating">4.8</span></strong>rating</div>
+              <div class="stat"><strong data-student="gigs">12</strong>gigs done</div>
+            </div>
+          </div>
+
+          <div class="glass glass-gig">
+            <span class="tag">Logo</span> <span class="tag tag-peach">Good first gig</span>
+            <div class="gig-title">Logo for a coffee shop</div>
+            <div class="gig-meta">Due 12 Dec · logo files</div>
+            <div class="gig-foot">
+              <span class="price">Rp 750.000</span>
+              <span class="btn btn-primary btn-small">Apply</span>
+            </div>
+          </div>
+
+          <div class="showcase-copy">
+            <span class="stripes"><i></i><i></i><i></i></span>
+            <h2>Real work, not graded work.</h2>
+            <p>Org events, small businesses and personal projects, done by students who are verified.</p>
+          </div>
+        </div>
+
+        <!-- Trust strip: promises from the plan, not made-up numbers -->
+        <ul class="trust">
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div><strong>Verified students only</strong><span>.ac.id email or checked ijazah</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg>
+            <div><strong>Fixed price in Rupiah</strong><span>Students keep 100%</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+            <div><strong>Money held safely</strong><span>Paid out when you approve</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1015-6.7"/><path d="M18 2v4h-4"/></svg>
+            <div><strong>1 free revision</strong><span>or your money back</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- What can you get made? (the gig types from "Post a gig") -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title-lg">What can you<br><span class="accent">get made?</span></h2>
+          <div class="side">
+            <p>Small, clear jobs with one final file. Perfect for student orgs, UKM, small businesses and your own projects.</p>
+          </div>
+        </div>
+
+        <div class="cats">
+          <a href="signup.html" class="cat">
+            <span class="cat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/></svg></span>
+            <h3>Design</h3>
+            <p>Event posters, logos, Instagram posts, brochures</p>
+            <span class="cat-eg">e.g. Poster for a HIMA event</span>
+          </a>
+          <a href="signup.html" class="cat">
+            <span class="cat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg></span>
+            <h3>Video</h3>
+            <p>Product videos, event recaps, reels and short edits</p>
+            <span class="cat-eg">e.g. 30s product video</span>
+          </a>
+          <a href="signup.html" class="cat">
+            <span class="cat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg></span>
+            <h3>Slides</h3>
+            <p>Pitch decks, company profiles, presentation clean-ups</p>
+            <span class="cat-eg">e.g. Pitch deck for a startup</span>
+          </a>
+          <a href="signup.html" class="cat">
+            <span class="cat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span>
+            <h3>Writing</h3>
+            <p>Captions, product descriptions, translations, copy</p>
+            <span class="cat-eg">e.g. Captions for 10 posts</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open gigs (demo data from the wireframes) -->
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title-lg">Open gigs<br><span class="accent">right now.</span></h2>
+          <div class="side">
+            <p>A look at the kind of work students pick up on Dienst. Sign up to apply.</p>
+            <a href="signup.html" class="btn btn-outline btn-small">See all gigs <span class="arrow">→</span></a>
+          </div>
+        </div>
+
+        <div class="gigs">
+          <article class="gig">
+            <div class="gig-tags"><span class="tag">Logo</span><span class="tag">Branding</span></div>
+            <h3>Logo for a coffee shop</h3>
+            <p class="gig-sub">Kopi Senja · Tangerang · posted 2h ago</p>
+            <ul class="gig-facts"><li>Due 12 Dec</li><li>Logo files</li><li>5–10 applicants</li></ul>
+            <div class="gig-client"><span class="star">★</span> 4.9 client · Payment verified</div>
+            <div class="gig-foot"><span class="price">Rp 750.000</span><a href="signup.html" class="btn btn-primary btn-small">Apply</a></div>
+          </article>
+          <article class="gig">
+            <div class="gig-tags"><span class="tag">Design</span><span class="tag tag-peach">Good first gig</span></div>
+            <h3>Poster for a HIMA event</h3>
+            <p class="gig-sub">Student org · posted 5h ago</p>
+            <ul class="gig-facts"><li>Due 10 Dec</li><li>1 A3 poster, PNG + PDF</li><li>Under 5 applicants</li></ul>
+            <div class="gig-client">New client · Payment verified</div>
+            <div class="gig-foot"><span class="price">Rp 250.000</span><a href="signup.html" class="btn btn-primary btn-small">Apply</a></div>
+          </article>
+          <article class="gig">
+            <div class="gig-tags"><span class="tag">Video edit</span></div>
+            <h3>Event recap video for HIMA</h3>
+            <p class="gig-sub">Student org · posted 1 day ago</p>
+            <ul class="gig-facts"><li>Due 20 Dec</li><li>60s video</li><li>Under 5 applicants</li></ul>
+            <div class="gig-client">New client · Payment verified</div>
+            <div class="gig-foot"><span class="price">Rp 600.000</span><a href="signup.html" class="btn btn-primary btn-small">Apply</a></div>
+          </article>
+          <article class="gig">
+            <div class="gig-tags"><span class="tag">Social media</span><span class="tag">Design</span></div>
+            <h3>10 Instagram posts</h3>
+            <p class="gig-sub">Small business · posted 2 days ago</p>
+            <ul class="gig-facts"><li>Due 20 Dec</li><li>10 post designs</li><li>6 applicants</li></ul>
+            <div class="gig-client"><span class="star">★</span> 4.9 client · Payment verified</div>
+            <div class="gig-foot"><span class="price">Rp 900.000</span><a href="signup.html" class="btn btn-primary btn-small">Apply</a></div>
+          </article>
+          <article class="gig">
+            <div class="gig-tags"><span class="tag">Video</span><span class="tag">Product</span></div>
+            <h3>30s product video</h3>
+            <p class="gig-sub">Startup · posted 3 days ago</p>
+            <ul class="gig-facts"><li>Due 18 Dec</li><li>30s vertical video</li><li>8 applicants</li></ul>
+            <div class="gig-client"><span class="star">★</span> 4.8 client · Payment verified</div>
+            <div class="gig-foot"><span class="price">Rp 1.200.000</span><a href="signup.html" class="btn btn-primary btn-small">Apply</a></div>
+          </article>
+          <article class="gig">
+            <div class="gig-tags"><span class="tag">Slides</span></div>
+            <h3>Pitch deck for a startup</h3>
+            <p class="gig-sub">Startup · posted 4 days ago</p>
+            <ul class="gig-facts"><li>Due 14 Dec</li><li>12 slides, PPTX + PDF</li><li>4 applicants</li></ul>
+            <div class="gig-client">New client · Payment verified</div>
+            <div class="gig-foot"><span class="price">Rp 500.000</span><a href="signup.html" class="btn btn-primary btn-small">Apply</a></div>
+          </article>
+        </div>
+        <p class="demo-note">Sample gigs for the prototype demo.</p>
+      </div>
+    </section>
+
+    <!-- 3. Three winners -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title-lg">One platform.<br><span class="accent">Three winners.</span></h2>
+          <div class="side">
+            <p>Students get paid and build proof. Clients get work done at a fixed price. HR finds talent that has already delivered.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon warm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+            </div>
+            <h3>Students<br><span class="accent">earn + build proof</span></h3>
+            <p>Keep 100% of the gig price. Every finished job adds a review and a verified certificate to your profile.</p>
+            <a href="how-it-works.html" class="link-arrow">Learn more</a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+            </div>
+            <h3>Clients<br><span class="accent">get it made</span></h3>
+            <p>Posters, logos, videos, slides. Pick a verified student and pay a fixed price. One free revision or your money back.</p>
+            <a href="how-it-works.html" class="link-arrow">Learn more</a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </div>
+            <h3>HR<br><span class="accent">scout proven talent</span></h3>
+            <p>See students with real, reviewed work before you hire them. Not just grades.</p>
+            <a href="how-it-works.html" class="link-arrow">Learn more</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How it works (dark section) -->
+    <section class="section dark">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="stripes head-stripes"><i></i><i></i><i></i></span>
+            <h2 class="title-lg">One gig.<br><span class="accent">Four simple steps.</span></h2>
+          </div>
+          <div class="side">
+            <p class="lead">From idea to a finished job, and a review that stays on the student's profile.</p>
+            <a href="how-it-works.html" class="btn btn-light btn-small">How it works <span class="arrow">→</span></a>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li><span class="num">01</span><span class="word">Post</span><span class="desc">Post a gig: what you need, the deadline, your budget.</span></li>
+          <li><span class="num">02</span><span class="word">Pick</span><span class="desc">Pick a student. Compare verified students and their reviews.</span></li>
+          <li><span class="num">03</span><span class="word">Approve</span><span class="desc">Approve &amp; rate. Check the work, then rate each other.</span></li>
+          <li class="reward"><span class="num">04</span><span class="word">Review</span><span class="desc">The review goes on their profile, as proof they can show.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Pricing: simple and honest -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title-lg">Simple pricing.<br><span class="accent">No surprises.</span></h2>
+          <div class="side">
+            <p>One 10% service fee, paid by the client. Students never pay anything.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <article class="price-card">
+            <span class="tag tag-peach">For students</span>
+            <div class="big">Keep 100%</div>
+            <p>of the gig price. Joining, applying and getting paid are free. You can send 10 applications a week.</p>
+            <ul class="checks">
+              <li>Fixed price agreed before you start</li>
+              <li>Paid when the client approves</li>
+              <li>Every job adds a review and a certificate</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <span class="tag">For clients</span>
+            <div class="big">+10% fee</div>
+            <p>on top of the gig price. That covers student checks, safe payment and support.</p>
+            <ul class="checks">
+              <li>Money held until you approve the work</li>
+              <li>1 free revision, or your money back</li>
+              <li>Pay with QRIS, bank transfer or e-wallet</li>
+            </ul>
+          </article>
+
+          <article class="price-card example">
+            <span class="eyebrow">Example</span>
+            <div class="receipt">
+              <div><span>Poster for a HIMA event</span><span>Rp 250.000</span></div>
+              <div><span>Service fee 10%</span><span>Rp 25.000</span></div>
+              <div class="total"><span>Client pays</span><span>Rp 275.000</span></div>
+              <div class="earn"><span>Student gets</span><span>Rp 250.000</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof: the verified certificate -->
+    <section class="section bg-soft">
+      <div class="container proof">
+        <div class="proof-text">
+          <span class="eyebrow">The proof students keep</span>
+          <h2 class="title-lg">Every job becomes<br><span class="accent">a verified certificate.</span></h2>
+          <p class="lead">When both sides have left a review, the student gets a certificate with its own link. Anyone can check that it's real, and it fits straight onto LinkedIn.</p>
+          <ul class="checks">
+            <li>Reviews go both ways, and show only when both are in</li>
+            <li>Client name, delivery date and rating on every certificate</li>
+            <li>A profile full of real work to show recruiters</li>
+          </ul>
+        </div>
+
+        <div class="cert" aria-label="Sample certificate">
+          <div class="cert-top">
+            <img src="images/logo-dienst.png" alt="Dienst" width="427" height="77">
+            <span>Verified work certificate</span>
+          </div>
+          <h3>30s product video</h3>
+          <p class="cert-by">Made by <strong>Najwan R.</strong> · Verified BINUS student</p>
+          <div class="cert-boxes">
+            <div><span>Client</span><strong>Kopi Senja</strong></div>
+            <div><span>Delivered</span><strong>18 Nov 2026</strong></div>
+            <div><span>Rating</span><strong><span class="star">★★★★★</span> 5.0</strong></div>
+          </div>
+          <blockquote>"Fast, creative and easy to work with. The video was ready a day early."</blockquote>
+          <div class="cert-foot">
+            <span>Certificate ID DN-0142</span>
+            <span class="btn btn-primary btn-small">Add to LinkedIn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Partners (no logos until a partnership is real) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Started at BINUS University</span>
+            <h2 class="title-lg">Grow with us.<br><span class="accent">Become a partner.</span></h2>
+          </div>
+          <div class="side">
+            <p>We work with schools and companies that want students to get real experience.</p>
+            <a href="about.html#partner" class="btn btn-outline">Become a partner</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card partner-card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg>
+            </div>
+            <h3>Universities</h3>
+            <p>Give your students verified experience before they graduate.</p>
+          </article>
+          <article class="card partner-card">
+            <div class="card-icon warm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>
+            </div>
+            <h3>Companies</h3>
+            <p>Meet proven talent before you hire.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (no JavaScript needed: details/summary) -->
+    <section class="section bg-soft">
+      <div class="container faq-wrap">
+        <div>
+          <h2 class="title-lg">Questions?<br><span class="accent">Answers.</span></h2>
+          <p class="lead faq-lead">Still unsure? <a href="#">Contact us</a>.</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Who can hire a student?</summary>
+            <p>Anyone: students, student orgs, UKM, startups and small businesses. You only need an email to sign up.</p>
+          </details>
+          <details>
+            <summary>How are students verified?</summary>
+            <p>University students confirm their .ac.id email with a 6-digit code. High school graduates (18+) upload their ijazah or SKL and a selfie with their KTP, and our team checks it within 2 days.</p>
+          </details>
+          <details>
+            <summary>Can I post school assignments?</summary>
+            <p>No. Dienst is for real work only: org events, small businesses and personal projects. No school assignments or exams.</p>
+          </details>
+          <details>
+            <summary>What if the work is late or not good enough?</summary>
+            <p>Your money is held until you approve the work. You get 1 free revision, and if it still isn't right, you get your money back.</p>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>Students pay nothing and keep 100%. Clients pay the gig price plus a 10% service fee.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final call -->
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2 class="title-lg">Ready to start?<br><span class="accent">It's free to join.</span></h2>
+            <p>Post your first gig or find your first job.</p>
+          </div>
+          <a href="signup.html" class="btn btn-primary">Create free account <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="footer">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="images/logo-dienst.png" alt="Dienst" width="427" height="77"></a>
+      <nav aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </nav>
+      <small>© 2026 Dienst · Demo prototype</small>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
