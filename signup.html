@@ -63,6 +63,21 @@
               </label>
             </fieldset>
 
+            <!-- Only for "Hire students": one client account, but we ask who they hire for -->
+            <div id="hiring-for">
+              <fieldset class="choice-row" style="margin-top:20px">
+                <legend>Who are you hiring for?</legend>
+                <label class="choice"><input type="radio" name="clientType" value="personal" checked><span>Just me</span></label>
+                <label class="choice"><input type="radio" name="clientType" value="business"><span>Small business or student org</span></label>
+                <label class="choice"><input type="radio" name="clientType" value="company"><span>Company</span></label>
+              </fieldset>
+              <div class="field" id="org-field" hidden>
+                <label for="su-org">Business, org or company name</label>
+                <input id="su-org" name="org" type="text" autocomplete="organization" placeholder="e.g. Kopi Senja">
+                <p class="field-error" data-for="su-org"></p>
+              </div>
+            </div>
+
             <div class="field">
               <label for="su-name">Full name</label>
               <input id="su-name" name="name" type="text" autocomplete="name" placeholder="e.g. Dimas Aditya" required>
@@ -125,7 +140,8 @@
             <fieldset class="login-as">
               <legend>Demo: any email and password work. Log in as</legend>
               <label><input type="radio" name="as" value="student" checked> <span>Student</span></label>
-              <label><input type="radio" name="as" value="client"> <span>Client</span></label>
+              <label><input type="radio" name="as" value="client"> <span>Small business</span></label>
+              <label><input type="radio" name="as" value="company"> <span>Company</span></label>
             </fieldset>
 
             <button type="submit" class="btn btn-primary btn-block">Log in <span class="arrow">→</span></button>

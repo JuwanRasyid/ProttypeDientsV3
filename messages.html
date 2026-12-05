@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="app" data-page="messages">
+<body class="app" data-page="messages" data-role="auto">
   <!-- 5a. Messages. Open one chat with messages.html?c=kopi-senja -->
   <main class="app-main">
     <div class="chat-app" id="chat-app">
@@ -48,14 +48,14 @@
       var extra = D.store.get("Chats", {});        // messages you sent in the demo
       var read = D.store.get("Read", []);
       var param = new URLSearchParams(location.search).get("c");
-      var current = (D.chats.filter(function (c) { return c.id === param; })[0] || D.chats[0]).id;
+      var current = (D.chatList.filter(function (c) { return c.id === param; })[0] || D.chatList[0]).id;
       var phone = window.matchMedia("(max-width: 760px)");
 
-      function chat(id) { return D.chats.filter(function (c) { return c.id === id; })[0]; }
+      function chat(id) { return D.chatList.filter(function (c) { return c.id === id; })[0]; }
       function all(c) { return c.messages.concat(extra[c.id] || []); }
 
       function renderList() {
-        $("#chat-items").innerHTML = D.chats.map(function (c) {
+        $("#chat-items").innerHTML = D.chatList.map(function (c) {
           var msgs = all(c), last = msgs[msgs.length - 1];
           var unread = c.unread && read.indexOf(c.id) === -1;
           return '<li><button type="button" class="chat-item' + (c.id === current ? " selected" : "") + '" data-id="' + c.id + '">' +
@@ -82,7 +82,7 @@
         current = id;
         if (read.indexOf(id) === -1) { read.push(id); D.store.set("Read", read); }
         // update the unread number in the top menu
-        var left = D.chats.filter(function (c) { return c.unread && read.indexOf(c.id) === -1; }).length;
+        var left = D.chatList.filter(function (c) { return c.unread && read.indexOf(c.id) === -1; }).length;
         var badge = document.querySelector(".pill-nav .nav-count");
         if (badge) { if (left) badge.textContent = left; else badge.remove(); }
         renderList();

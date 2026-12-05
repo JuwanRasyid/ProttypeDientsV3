@@ -219,6 +219,63 @@ var DIENST = {
     memberSince: "Sep 2026"
   },
 
+  // ---------- Client side (people who hire) ----------
+  // One client account; "clientType" only changes labels: personal | business | company.
+  clientTypes: {
+    personal: { label: "Personal", long: "Hiring for myself" },
+    business: { label: "Small business / org", long: "Small business or student org" },
+    company: { label: "Company", long: "Company account" }
+  },
+
+  // Client home (4a) for a small business (demo: Kopi Senja)
+  clientHome: {
+    stats: { activeGigs: 3, spentThisMonth: 2100000, hired: 9, rating: 4.9, reviews: 3 },
+    gigs: [
+      { status: "open", title: "10 Instagram posts", posted: "2 days ago", price: 900000, due: "20 Dec",
+        applicants: 6, messaged: 2, hiredCount: 0 },
+      { status: "progress", title: "30s product video", student: "Najwan R.", studentRating: 4.8, price: 1200000, due: "18 Dec", progress: 70, chat: "najwan" },
+      { status: "delivered", title: "Pitch deck", student: "Sari W.", studentRating: 4.5, price: 500000, due: "14 Dec", delivered: "4 Dec", chat: "sari" }
+    ]
+  },
+
+  // Client home for a company (demo: a made-up company, not a real brand)
+  companyHome: {
+    stats: { activeGigs: 3, spentThisMonth: 4300000, hired: 14, rating: 4.8, reviews: 6 },
+    gigs: [
+      { status: "open", title: "Social media kit for campus hiring week", posted: "1 day ago", price: 1500000, due: "22 Dec",
+        applicants: 14, messaged: 3, hiredCount: 0 },
+      { status: "progress", title: "60s product explainer video", student: "Najwan R.", studentRating: 4.8, price: 2000000, due: "19 Dec", progress: 40, chat: "najwan" },
+      { status: "delivered", title: "Translate onboarding guide to English", student: "Sari W.", studentRating: 4.5, price: 800000, due: "12 Dec", delivered: "4 Dec", chat: "sari" }
+    ]
+  },
+
+  // Messages for clients (5a): chats with students
+  clientChats: [
+    { id: "najwan", name: "Najwan R.", gig: "In-progress gig", unread: true, time: "10:31",
+      messages: [
+        { from: "me", text: "Hi Najwan, how is it going?", time: "Yesterday" },
+        { from: "them", text: "Almost done, about 70%. I'll send a first cut tomorrow!", time: "Yesterday" },
+        { from: "them", text: "Quick question: should the new logo be at the start or the end?", time: "10:31" }
+      ],
+      replies: ["Got it, thank you!", "Okay, I'll update it today.", "Sounds good, I'll send it soon."] },
+    { id: "sari", name: "Sari W.", gig: "Delivered gig", unread: true, time: "09:15",
+      messages: [
+        { from: "them", text: "Hi! I've delivered the files. Let me know if you want any changes, you get 1 free revision.", time: "09:15" }
+      ],
+      replies: ["Thank you! Happy to fix anything.", "Noted, I'll do the revision by tomorrow."] },
+    { id: "dimas", name: "Dimas A.", gig: "Open gig (applicant)", unread: false, time: "Mon",
+      messages: [
+        { from: "me", text: "Hi Dimas, thanks for applying. Can you share 2 samples of social media posts?", time: "Mon" },
+        { from: "them", text: "Sure! Here are two from my HIMA work. I'm new on Dienst but I reply fast.", time: "Mon" }
+      ],
+      replies: ["Thank you for the chance!", "I can start right away if you pick me."] }
+  ],
+  clientNotifications: [
+    { text: "<strong>Najwan R.</strong> sent you a message", time: "5 min ago", href: "messages.html?c=najwan", kind: "chat" },
+    { text: "<strong>Sari W.</strong> delivered your gig. You have 3 days to approve", time: "1h ago", href: "client-home.html#gigs", kind: "star" },
+    { text: "<strong>6 students</strong> applied to your open gig", time: "3h ago", href: "client-home.html#gigs", kind: "survey" }
+  ],
+
   // Bell menu
   notifications: [
     { text: "<strong>Kopi Senja</strong> sent you a message", time: "10 min ago", href: "messages.html?c=kopi-senja", kind: "chat" },

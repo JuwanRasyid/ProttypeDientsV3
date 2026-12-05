@@ -50,12 +50,17 @@
     };
 
     function currentRole() { return $('input[name="role"]:checked', signup).value; }
+    function clientType() { return $('input[name="clientType"]:checked', signup).value; }
     function updateHint() {
       var h = hints[currentRole()];
       hint.textContent = h[0];
       email.placeholder = h[1];
+      // "Who are you hiring for?" only shows for Hire students; the name box only for a business or company
+      $("#hiring-for").hidden = currentRole() !== "client";
+      $("#org-field").hidden = currentRole() !== "client" || clientType() === "personal";
+      $("#su-org").placeholder = clientType() === "company" ? "e.g. Nusantara Digital Group" : "e.g. Kopi Senja or HIMA IBM";
     }
-    $all('input[name="role"]', signup).forEach(function (r) { r.addEventListener("change", updateHint); });
+    $all('input[name="role"], input[name="clientType"]', signup).forEach(function (r) { r.addEventListener("change", updateHint); });
     updateHint();
 
     signup.addEventListener("submit", function (e) {
@@ -82,9 +87,17 @@
       showError(signup, "su-terms", terms ? "" : "Please agree to the Terms to continue.");
       if (!terms) ok = false;
 
+      var type = role === "client" ? clientType() : null;
+      var org = $("#su-org").value.trim();
+      var needsOrg = role === "client" && type !== "personal";
+      showError(signup, "su-org", needsOrg && !org ? "Please enter the name." : "");
+      if (needsOrg && !org) ok = false;
+
       if (!ok) { var first = $(".invalid", signup); if (first) first.focus(); return; }
 
-      saveUser({ name: name, email: mail, role: role });
+      var user = { name: name, email: mail, role: role };
+      if (role === "client") { user.clientType = type; user.org = needsOrg ? org : ""; }
+      saveUser(user);
       var next = { client: "client-home.html?new=1", student: "verify-email.html", graduate: "verify-graduate.html" };
       window.location.href = next[role];
     });
@@ -108,13 +121,18 @@
 
       // If this email signed up earlier in this browser, use that name; otherwise make one from the email
       var saved = loadUser();
+      var hiring = as === "client" || as === "company";
       var user = (saved && mail && saved.email === mail)
         ? saved
-        : { name: mail ? nameFromEmail(mail) : (as === "client" ? "Kopi Senja" : "Najwan R."), email: mail || "demo@dienst.id" };
-      user.role = as === "client" ? "client" : (user.role === "graduate" ? "graduate" : "student");
+        : { name: mail ? nameFromEmail(mail) : (hiring ? "Rina Kusuma" : "Najwan R."), email: mail || "demo@dienst.id" };
+      user.role = hiring ? "client" : (user.role === "graduate" ? "graduate" : "student");
+      // Demo: "Small business" logs in as Kopi Senja, "Company" as a made-up company
+      if (as === "client" && !(user.clientType === "business" && user.org)) { user.clientType = "business"; user.org = "Kopi Senja"; }
+      if (as === "company" && !(user.clientType === "company" && user.org)) { user.clientType = "company"; user.org = "Nusantara Digital Group"; }
       user.verified = true;
       saveUser(user);
-      window.location.href = as === "client" ? "client-home.html" : "student-home.html";
+      try { localStorage.removeItem("dienstClientNew"); } catch (err) { /* ignore */ }  // logging in shows the full demo
+      window.location.href = hiring ? "client-home.html" : "student-home.html";
     });
   }
 
