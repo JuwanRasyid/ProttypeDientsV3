@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find work · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+
+  <!-- Top menu (student): Find work · Surveys · My gigs · Messages · avatar -->
+  <header class="app-top">
+    <a href="student-home.html" class="logo"><img src="images/logo-dienst.png" alt="Dienst" width="427" height="77"></a>
+
+    <nav class="pill-nav" aria-label="Student menu">
+      <a href="student-home.html" class="active" aria-current="page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        Find work
+      </a>
+      <a href="surveys.html">Surveys</a>
+      <a href="my-gigs.html">My gigs</a>
+      <a href="messages.html">Messages <span class="nav-count">2</span></a>
+    </nav>
+
+    <div class="top-tools">
+      <button class="icon-btn" type="button" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="dot"></span>
+      </button>
+      <a class="icon-btn" href="survey-profile.html" aria-label="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      </a>
+      <a class="avatar avatar-sm" href="profile.html" id="me-avatar" aria-label="My profile">NR</a>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Page title -->
+    <div class="page-head">
+      <div>
+        <h1>Find work</h1>
+        <p id="greeting">Hi Najwan, here are gigs picked for you.</p>
+      </div>
+      <div class="head-actions">
+        <a href="survey-profile.html" class="icon-btn icon-btn-lg" aria-label="Survey profile settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        </a>
+        <a href="profile.html" class="btn btn-primary btn-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          View my profile
+        </a>
+      </div>
+    </div>
+
+    <!-- Stat cards (filled in by js/student.js) -->
+    <section class="stat-grid" aria-label="Your numbers">
+      <article class="stat-card" id="card-earned">
+        <div class="stat-top"><span>Earned this month</span><span class="stat-icon warm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2-3-2s-3 .8-3 2.2c0 3 6 1.6 6 4.6 0 1.4-1.3 2.2-3 2.2s-3-.7-3-2"/></svg></span></div>
+        <div class="stat-big" data-fill="earned">Rp 3,45 jt</div>
+        <div class="stat-change up" data-fill="earnedChange">+32% from last month</div>
+        <div class="bars" data-fill="earnedBars"></div>
+      </article>
+
+      <article class="stat-card" id="card-rating">
+        <div class="stat-top"><span>Rating</span><span class="stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span></div>
+        <div class="stat-big"><span class="star">★</span> <span data-fill="rating">4.8</span></div>
+        <div class="stat-change" data-fill="reviews">from 12 reviews</div>
+        <div class="rating-bars" data-fill="ratingBars"></div>
+      </article>
+
+      <article class="stat-card" id="card-gigs">
+        <div class="stat-top"><span>Gigs done</span><span class="stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+        <div class="stat-big" data-fill="gigsDone">12</div>
+        <div class="stat-change up" data-fill="onTime">100% on time</div>
+        <div class="line-chart" data-fill="gigsLine"></div>
+      </article>
+
+      <!-- The one dark navy panel: active gig (or welcome card for a brand-new account) -->
+      <article class="stat-card active-card" id="card-active">
+        <div class="stat-top"><span>Active gig · due <span data-fill="activeDue">18 Dec</span></span><a class="corner-btn" href="my-gigs.html" aria-label="Open My gigs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        <h3 data-fill="activeTitle">30s product video</h3>
+        <p class="active-client">for <strong data-fill="activeClient">Kopi Senja</strong> · <span data-fill="activePrice">Rp 1.200.000</span></p>
+        <div class="progress-line"><span data-fill="activeProgress" style="width:70%"></span></div>
+        <div class="active-foot">
+          <span class="muted-light"><span data-fill="activeProgressText">70%</span> done</span>
+          <a href="deliver.html" class="btn btn-light btn-small btn-pill">Deliver</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters" aria-label="Filter gigs">
+      <span class="filters-label">Filters <span class="count-dot" id="filter-count">0</span></span>
+      <label class="select">
+        <span class="sr-only">Category</span>
+        <select id="f-category">
+          <option value="">All categories</option>
+          <option>Design</option><option>Video</option><option>Slides</option><option>Writing</option>
+        </select>
+      </label>
+      <label class="select">
+        <span class="sr-only">Budget</span>
+        <select id="f-budget">
+          <option value="">Any budget</option>
+          <option value="0-500000">Under Rp 500rb</option>
+          <option value="500000-1000000">Rp 500rb to 1 jt</option>
+          <option value="1000000-99999999">Over Rp 1 jt</option>
+        </select>
+      </label>
+      <label class="select">
+        <span class="sr-only">Deadline</span>
+        <select id="f-deadline">
+          <option value="">Any deadline</option>
+          <option value="14">Due by 14 Dec</option>
+          <option value="20">Due by 20 Dec</option>
+        </select>
+      </label>
+      <label class="search">
+        <span class="sr-only">Search for gigs</span>
+        <input id="f-search" type="search" placeholder="Search for gigs">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </label>
+    </section>
+
+    <!-- Gig feed: dark panel, list on the left, details on the right -->
+    <section class="feed" aria-label="Gigs">
+      <div class="feed-head">
+        <h2>Gigs for you</h2>
+        <div class="seg-tabs" role="tablist" aria-label="Sort gigs">
+          <button role="tab" data-tab="best" aria-selected="true">Best matches</button>
+          <button role="tab" data-tab="recent" aria-selected="false">Most recent</button>
+          <button role="tab" data-tab="saved" aria-selected="false">Saved <span class="tab-count" id="saved-count">0</span></button>
+        </div>
+        <span class="apps-left" id="apps-left">7 of 10 applications left</span>
+      </div>
+
+      <div class="feed-body">
+        <ul class="gig-list" id="gig-list" aria-label="Gig list"></ul>
+        <article class="gig-panel" id="gig-panel" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <p class="demo-note app-note">Demo prototype: sample gigs and numbers.</p>
+  </main>
+
+  <!-- Phone: bottom tab bar -->
+  <nav class="bottom-tabs" aria-label="Student menu">
+    <a href="student-home.html" class="active" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Find work</a>
+    <a href="surveys.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg>Surveys</a>
+    <a href="my-gigs.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>My gigs</a>
+    <a href="messages.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Messages</a>
+    <a href="profile.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Me</a>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>
