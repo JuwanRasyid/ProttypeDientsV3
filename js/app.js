@@ -47,6 +47,16 @@
         navLink("messages", "messages.html", "Messages", I.messages) +
       "</nav>" +
       '<div class="top-tools">' +
+        // + Post: students can hire too (README: clients can be anyone, students included)
+        '<div class="drop">' +
+          '<button class="btn btn-primary btn-pill post-btn" type="button" aria-expanded="false" aria-label="Post a gig or survey" data-drop>' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Post</span></button>' +
+          '<div class="drop-menu" hidden>' +
+            '<div class="drop-head"><strong>Need something done?</strong></div>' +
+            '<a class="drop-item" href="post-gig.html"><span class="drop-icon">' + I.gigs + '</span><span><strong>Post a gig</strong><small>Hire another verified student</small></span></a>' +
+            '<a class="drop-item" href="post-survey.html"><span class="drop-icon survey">' + I.surveys + '</span><span><strong>Post a survey</strong><small>Get respondents for your thesis or research</small></span></a>' +
+          "</div>" +
+        "</div>" +
         '<div class="drop">' +
           '<button class="icon-btn" type="button" aria-label="Notifications" aria-expanded="false" data-drop>' + I.bell + '<span class="dot"></span></button>' +
           '<div class="drop-menu drop-wide" hidden><div class="drop-head"><strong>Notifications</strong><span>' + D.notifications.length + " new</span></div>" + notes + "</div>" +
@@ -107,7 +117,7 @@
 
   // Reset demo: clear everything the demo saved, so the pitch starts fresh
   document.getElementById("reset-demo").addEventListener("click", function () {
-    ["Saved", "Applied", "Delivered", "Approved", "Reviewed", "Chats", "Read", "SurveysDone", "SurveyProfile"].forEach(function (k) {
+    ["Saved", "Applied", "Delivered", "Approved", "Reviewed", "Chats", "Read", "SurveysDone", "SurveyProfile", "Posted", "PostedSurveys"].forEach(function (k) {
       try { localStorage.removeItem("dienst" + k); } catch (e) { /* ignore */ }
     });
     location.reload();

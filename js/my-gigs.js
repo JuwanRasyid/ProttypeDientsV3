@@ -100,15 +100,48 @@
     }).join("") + '<p class="demo-note" style="margin-top:6px">+ ' + (D.studentStats.gigsDone - D.completed.length) + " older gigs on your profile</p>";
   }
 
+  // Gigs and surveys this student posted (students can hire too)
+  var postedGigs = D.store.get("Posted", []);
+  var postedSurveys = D.store.get("PostedSurveys", []);
+  var CLIP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg>';
+
+  function postedRows() {
+    var cta = '<div class="cta-strip"><div><strong>Need something done?</strong><span>Hire a verified student or get survey respondents.</span></div>' +
+      '<div class="active-actions"><a class="btn btn-outline btn-pill" href="post-survey.html">Post a survey</a>' +
+      '<a class="btn btn-primary btn-pill" href="post-gig.html">Post a gig</a></div></div>';
+    if (!postedGigs.length && !postedSurveys.length) {
+      return '<div class="empty-box"><strong>You haven\'t posted anything yet</strong>Students can hire too: a logo for your thrift shop, a video for your org, respondents for your thesis.</div>' + cta;
+    }
+    return postedGigs.map(function (p) {
+      return '<div class="row">' +
+        '<span class="row-icon">' + BAG + "</span>" +
+        '<span><span class="row-title">' + esc(p.title) + "</span>" +
+        '<span class="row-sub">' + esc(p.category) + " · posted " + esc(p.date) + " · due " + esc(p.due) + "</span></span>" +
+        '<span class="row-end"><span class="pill green">Open</span><span class="row-price">' + D.rupiah(p.price) + "</span></span>" +
+        '<p class="row-note"><strong>0</strong> applicants yet. Verified students usually apply within a day. You pay ' + D.rupiah(Math.round(p.price * 1.1)) + " when you hire.</p>" +
+        "</div>";
+    }).join("") + postedSurveys.map(function (s) {
+      return '<div class="row">' +
+        '<span class="row-icon warm">' + CLIP + "</span>" +
+        '<span><span class="row-title">' + esc(s.title) + "</span>" +
+        '<span class="row-sub">Survey · posted ' + esc(s.date) + " · " + s.minutes + " min · " + D.rupiah(s.pay) + " each</span></span>" +
+        '<span class="row-end"><span class="pill green">Live</span><span class="row-price">0 / ' + s.respondents + "</span></span>" +
+        '<p class="row-note">' + (s.targets.length ? "Targeting: " + esc(s.targets.join(", ")) + ". " : "Open to all verified students. ") + "Paid " + D.rupiah(s.total) + " (demo).</p>" +
+        "</div>";
+    }).join("") + cta;
+  }
+
   $("#c-applied").textContent = apps.length;
   $("#c-done").textContent = done.length;
+  $("#c-posted").textContent = postedGigs.length + postedSurveys.length;
 
   function show(tab) {
     Array.prototype.forEach.call(document.querySelectorAll(".light-tabs button"), function (b) {
       b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === tab));
     });
-    $("#list").innerHTML = tab === "done" ? doneRows() : appRows();
+    $("#list").innerHTML = tab === "done" ? doneRows() : tab === "posted" ? postedRows() : appRows();
   }
+  function fromHash() { return { "#done": "done", "#posted": "posted" }[location.hash] || "applied"; }
   Array.prototype.forEach.call(document.querySelectorAll(".light-tabs button"), function (b) {
     b.addEventListener("click", function () {
       var t = b.getAttribute("data-tab");
@@ -116,6 +149,6 @@
       show(t);
     });
   });
-  show(location.hash === "#done" ? "done" : "applied");
-  window.addEventListener("hashchange", function () { show(location.hash === "#done" ? "done" : "applied"); });
+  show(fromHash());
+  window.addEventListener("hashchange", function () { show(fromHash()); });
 })();

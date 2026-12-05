@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a gig · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="gigs">
+  <!-- 4c. Post a gig, opened from the student side (+ Post). Students can hire other students too. -->
+  <main class="app-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="my-gigs.html#posted">My gigs</a><span>›</span><span aria-current="page">Post a gig</span>
+    </nav>
+
+    <div class="two-col">
+      <section class="panel" id="post-box">
+        <form id="post-form" novalidate>
+          <h1 class="detail-title">Post a gig</h1>
+          <p class="panel-sub" style="font-size:15px">Hire a verified student for a small, fixed-price job.</p>
+          <button type="button" class="link-btn" id="fill-demo" style="margin-top:10px">Demo: fill this in for me</button>
+
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" maxlength="70" placeholder="e.g. Poster for our HIMA event">
+            <p class="field-error" id="title-error"></p>
+          </div>
+
+          <fieldset class="choice-row" style="margin-top:20px">
+            <legend>What do you need?</legend>
+            <label class="choice"><input type="radio" name="category" value="Design"><span>Design</span></label>
+            <label class="choice"><input type="radio" name="category" value="Video"><span>Video</span></label>
+            <label class="choice"><input type="radio" name="category" value="Slides"><span>Slides</span></label>
+            <label class="choice"><input type="radio" name="category" value="Writing"><span>Writing</span></label>
+            <label class="choice"><input type="radio" name="category" value="Other"><span>Other</span></label>
+          </fieldset>
+          <p class="field-error" id="category-error"></p>
+
+          <div class="field">
+            <label for="desc">Description</label>
+            <textarea id="desc" name="desc" maxlength="600" placeholder="What is it for, what style you like, what you will send the student..."></textarea>
+            <p class="field-error" id="desc-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="deliverable">Final deliverable</label>
+            <input id="deliverable" name="deliverable" type="text" maxlength="80" placeholder="e.g. 1 A3 poster as PNG + PDF">
+            <p class="field-error" id="deliverable-error"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="price">Fixed price</label>
+              <div class="money-input"><span>Rp</span><input id="price" name="price" type="text" inputmode="numeric" placeholder="250.000"></div>
+              <p class="field-hint">The student keeps all of it.</p>
+              <p class="field-error" id="price-error"></p>
+            </div>
+            <div class="field">
+              <label for="deadline">Deadline</label>
+              <input id="deadline" name="deadline" type="date">
+              <p class="field-error" id="deadline-error"></p>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="not-graded" name="notGraded">
+            <span><strong>This is not graded coursework.</strong> No school assignments or exams. Org events, small businesses and personal projects only.</span>
+          </label>
+          <p class="field-error" id="notGraded-error"></p>
+
+          <div class="total-box">
+            <div><small>You pay: price + 10% fee</small><small id="total-split">Rp 0 + Rp 0 fee</small></div>
+            <strong id="total">Rp 0</strong>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary btn-pill" type="submit">Post gig <span class="arrow">→</span></button>
+            <small>You only pay when you hire someone. Dienst holds it until you approve.</small>
+          </div>
+        </form>
+      </section>
+
+      <aside class="stack sticky">
+        <section class="panel panel-dark">
+          <h2 style="font-size:18px">Tips for a great gig</h2>
+          <ul class="side-list" style="margin-top:16px">
+            <li>Clear briefs get better work. Say who it's for.</li>
+            <li>Name the exact files you want back.</li>
+            <li>Give at least 5 days. Students have classes too.</li>
+          </ul>
+        </section>
+        <section class="panel">
+          <p class="panel-sub" style="margin:0 0 8px">Ideas from other students</p>
+          <div class="skill-list">
+            <span>Event poster</span><span>Logo</span><span>Product video</span><span>Thrift shop logo</span><span>IG content</span>
+          </div>
+          <p class="panel-sub" style="margin-top:14px">Not allowed: writing your assignment, thesis or exam for you.</p>
+        </section>
+      </aside>
+    </div>
+    <p class="demo-note app-note">Demo prototype: no real gig is posted and no money moves.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 4c. Post a gig (fake: saved in this browser, shows in My gigs › Posted by me)
+    (function () {
+      var D = DIENST, esc = D.esc, form = document.getElementById("post-form");
+      function $(s) { return document.querySelector(s); }
+      function num(v) { return Number(String(v).replace(/\D/g, "")) || 0; }
+
+      // deadline can't be in the past
+      var today = new Date();
+      $("#deadline").min = today.toISOString().slice(0, 10);
+
+      function updateTotal() {
+        var p = num($("#price").value), fee = Math.round(p * 0.1);
+        $("#total").textContent = D.rupiah(p + fee);
+        $("#total-split").textContent = D.rupiah(p) + " + " + D.rupiah(fee) + " fee";
+      }
+      $("#price").addEventListener("input", function () {
+        var p = num(this.value);
+        this.value = p ? p.toLocaleString("id-ID") : "";
+        updateTotal();
+      });
+
+      form.addEventListener("input", function (e) {
+        var key = e.target.name, err = document.getElementById(key + "-error");
+        if (err) err.textContent = "";
+        e.target.classList.remove("invalid");
+      });
+      form.addEventListener("change", function (e) {
+        var err = document.getElementById(e.target.name + "-error");
+        if (err) err.textContent = "";
+      });
+
+      $("#fill-demo").addEventListener("click", function () {
+        var soon = new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10);
+        $("#title").value = "Logo for my thrift shop on Instagram";
+        form.querySelector('input[value="Design"]').checked = true;
+        $("#desc").value = "I sell second-hand clothes on Instagram (@thriftdariteman). I need a simple, fun logo that works as a profile picture and on my packaging stickers.";
+        $("#deliverable").value = "Logo as PNG + SVG, plus a round profile picture version";
+        $("#price").value = "300.000";
+        $("#deadline").value = soon;
+        $("#not-graded").checked = false;
+        updateTotal();
+        form.querySelectorAll(".field-error").forEach(function (e) { e.textContent = ""; });
+        D.toast("Filled in. Tick the box, then Post gig.");
+      });
+
+      function fail(key, msg) {
+        var err = document.getElementById(key + "-error");
+        if (err) err.textContent = msg;
+        var el = form.elements[key];
+        if (el && el.classList) el.classList.add("invalid");
+        return false;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ok = true;
+        var title = $("#title").value.trim(), cat = (form.querySelector('input[name="category"]:checked') || {}).value;
+        var desc = $("#desc").value.trim(), deliv = $("#deliverable").value.trim();
+        var price = num($("#price").value), dl = $("#deadline").value;
+        if (title.length < 5) ok = fail("title", "Give your gig a short title.");
+        if (!cat) ok = fail("category", "Pick what you need.");
+        if (desc.length < 30) ok = fail("desc", "Tell the student a bit more (30+ characters).");
+        if (!deliv) ok = fail("deliverable", "Say what files you want back.");
+        if (price < 50000) ok = fail("price", "Minimum price is Rp 50.000.");
+        if (!dl) ok = fail("deadline", "Pick a deadline.");
+        if (!$("#not-graded").checked) ok = fail("notGraded", "You must confirm this is not graded coursework. Dienst does not allow school assignments.");
+        if (!ok) { var first = form.querySelector(".field-error:not(:empty)"); if (first) first.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+
+        var due = new Date(dl).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+        var posted = D.store.get("Posted", []);
+        posted.unshift({ id: "my-" + Date.now(), title: title, category: cat, desc: desc, deliverable: deliv, price: price, due: due, date: D.today() });
+        D.store.set("Posted", posted);
+
+        $("#post-box").innerHTML =
+          '<div class="success">' +
+            '<div class="verify-icon done-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>' +
+            "<h2>Your gig is live!</h2>" +
+            "<p><strong>" + esc(title) + "</strong> · " + D.rupiah(price) + " · due " + esc(due) + "</p>" +
+            "<p>Verified students can apply now. You'll pay " + D.rupiah(Math.round(price * 1.1)) + " (price + 10% fee) only when you hire someone.</p>" +
+            '<div class="form-foot"><a class="btn btn-primary btn-pill" href="my-gigs.html#posted">See it in My gigs</a>' +
+            '<a class="btn btn-outline btn-pill" href="post-gig.html">Post another</a></div>' +
+          "</div>";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        D.toast("Gig posted");
+      });
+    })();
+  </script>
+</body>
+</html>

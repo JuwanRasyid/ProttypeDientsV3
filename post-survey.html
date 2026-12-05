@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a survey · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="surveys">
+  <!-- 4f. Post a survey, opened from the student side (+ Post). Good for thesis surveys. -->
+  <main class="app-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="surveys.html">Surveys</a><span>›</span><span aria-current="page">Post a survey</span>
+    </nav>
+
+    <div class="two-col">
+      <section class="panel" id="post-box">
+        <form id="survey-form" novalidate>
+          <h1 class="detail-title">Get respondents</h1>
+          <p class="panel-sub" style="font-size:15px">Paid answers from verified students, for your thesis or research.</p>
+          <button type="button" class="link-btn" id="fill-demo" style="margin-top:10px">Demo: fill this in for me</button>
+
+          <div class="field">
+            <label for="title">Survey title</label>
+            <input id="title" name="title" type="text" maxlength="70" placeholder="e.g. Gen Z coffee habits">
+            <p class="field-error" id="title-error"></p>
+          </div>
+          <div class="field">
+            <label for="link">Link to your Google Form</label>
+            <input id="link" name="link" type="url" placeholder="https://forms.gle/...">
+            <p class="field-error" id="link-error"></p>
+          </div>
+
+          <fieldset class="choice-row" style="margin-top:22px" id="targets">
+            <legend>Who should answer? <span style="font-weight:400;color:var(--muted)">(optional, pick any)</span></legend>
+            <label class="choice"><input type="checkbox" name="target" value="Age 18–25"><span>Age 18–25</span></label>
+            <label class="choice"><input type="checkbox" name="target" value="Major"><span>Major</span></label>
+            <label class="choice"><input type="checkbox" name="target" value="University"><span>University</span></label>
+            <label class="choice"><input type="checkbox" name="target" value="City"><span>City</span></label>
+            <label class="choice"><input type="checkbox" name="target" value="Gender"><span>Gender</span></label>
+            <label class="choice"><input type="checkbox" name="target" value="Semester"><span>Semester</span></label>
+            <label class="choice"><input type="checkbox" name="target" value="Religion"><span>Religion</span></label>
+          </fieldset>
+          <div class="estimate" id="estimate"><strong id="est-num">4.200</strong><span id="est-text">verified students match. Groups under 30 people can't be targeted, so nobody gets singled out.</span></div>
+
+          <div class="box-row">
+            <div class="field">
+              <label for="respondents">Respondents</label>
+              <input id="respondents" name="respondents" type="number" min="30" max="1000" value="100">
+            </div>
+            <div class="field">
+              <label for="pay">Pay each</label>
+              <div class="money-input"><span>Rp</span><input id="pay" name="pay" type="text" inputmode="numeric" value="5.000"></div>
+            </div>
+            <div class="field">
+              <label for="minutes">Minutes</label>
+              <input id="minutes" name="minutes" type="number" min="1" max="30" value="8">
+            </div>
+          </div>
+          <p class="field-error" id="numbers-error"></p>
+
+          <label class="check">
+            <input type="checkbox" id="check-q" name="checkQ" checked>
+            <span>Add a check question to catch random answers <strong>(recommended)</strong></span>
+          </label>
+
+          <div class="total-box">
+            <div><small>Total</small><small id="total-split">100 × Rp 5.000 + 10% fee</small></div>
+            <strong id="total">Rp 550.000</strong>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary btn-pill" type="submit">Post survey <span class="arrow">→</span></button>
+            <small>Only verified students answer</small>
+          </div>
+        </form>
+      </section>
+
+      <aside class="stack sticky">
+        <section class="panel panel-dark">
+          <h2 style="font-size:18px">How it works</h2>
+          <ul class="side-list" style="margin-top:16px">
+            <li>Students see your survey in their Surveys tab.</li>
+            <li>You check the answers. Only good ones get paid.</li>
+            <li>Unused money comes back if you don't reach your number.</li>
+          </ul>
+        </section>
+        <section class="panel">
+          <p class="panel-sub" style="margin:0">Fair pay: about <strong style="color:var(--ink)">Rp 600 a minute</strong>. An 8-minute survey ≈ Rp 5.000. Higher pay fills faster.</p>
+        </section>
+      </aside>
+    </div>
+    <p class="demo-note app-note">Demo prototype: no real survey is posted and no money moves.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 4f. Post a survey (fake: saved in this browser, shows in My gigs › Posted by me)
+    (function () {
+      var D = DIENST, esc = D.esc, form = document.getElementById("survey-form");
+      function $(s) { return document.querySelector(s); }
+      function num(v) { return Number(String(v).replace(/\D/g, "")) || 0; }
+
+      // Fake "how many students match" so the under-30 rule can be shown
+      var BASE = 4200;
+      var SHARE = { "Age 18–25": .8, "Major": .12, "University": .35, "City": .3, "Gender": .5, "Semester": .18, "Religion": .25 };
+      function targets() {
+        return Array.prototype.map.call(form.querySelectorAll('input[name="target"]:checked'), function (i) { return i.value; });
+      }
+      function estimate() {
+        return Math.round(targets().reduce(function (n, t) { return n * SHARE[t]; }, BASE));
+      }
+
+      function update() {
+        var est = estimate(), small = est < 30;
+        $("#est-num").textContent = est.toLocaleString("id-ID");
+        $("#estimate").classList.toggle("too-small", small);
+        $("#est-text").textContent = small
+          ? "students match. Too narrow: groups under 30 people can't be targeted. Remove a filter."
+          : "verified students match. Groups under 30 people can't be targeted, so nobody gets singled out.";
+        var n = num($("#respondents").value), pay = num($("#pay").value);
+        var total = Math.round(n * pay * 1.1);
+        $("#total").textContent = D.rupiah(total);
+        $("#total-split").textContent = n + " × " + D.rupiah(pay) + " + 10% fee";
+      }
+      $("#pay").addEventListener("input", function () {
+        var p = num(this.value); this.value = p ? p.toLocaleString("id-ID") : ""; update();
+      });
+      form.addEventListener("input", function (e) {
+        var err = document.getElementById(e.target.name + "-error");
+        if (err) err.textContent = "";
+        $("#numbers-error").textContent = "";
+        update();
+      });
+      form.addEventListener("change", update);
+
+      $("#fill-demo").addEventListener("click", function () {
+        $("#title").value = "Instagram ads and Gen Z shopping";
+        $("#link").value = "https://forms.gle/thesis-ig-ads-demo";
+        form.querySelectorAll('input[name="target"]').forEach(function (i) { i.checked = i.value === "Age 18–25" || i.value === "City"; });
+        $("#respondents").value = 120; $("#pay").value = "5.000"; $("#minutes").value = 8;
+        update();
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ok = true, title = $("#title").value.trim(), link = $("#link").value.trim();
+        var n = num($("#respondents").value), pay = num($("#pay").value), mins = num($("#minutes").value);
+        if (title.length < 5) { $("#title-error").textContent = "Give your survey a title."; ok = false; }
+        if (!/^https?:\/\/\S+\.\S+/.test(link)) { $("#link-error").textContent = "Paste the link to your Google Form."; ok = false; }
+        if (n < 30) { $("#numbers-error").textContent = "Ask for at least 30 respondents."; ok = false; }
+        else if (pay < 2000) { $("#numbers-error").textContent = "Pay at least Rp 2.000 per answer."; ok = false; }
+        else if (!mins) { $("#numbers-error").textContent = "Say how many minutes it takes."; ok = false; }
+        if (estimate() < 30) { $("#est-text").scrollIntoView({ behavior: "smooth", block: "center" }); ok = false; }
+        if (!ok) return;
+
+        var total = Math.round(n * pay * 1.1);
+        var list = D.store.get("PostedSurveys", []);
+        list.unshift({ id: "s-" + Date.now(), title: title, respondents: n, pay: pay, minutes: mins, targets: targets(), total: total, date: D.today() });
+        D.store.set("PostedSurveys", list);
+
+        $("#post-box").innerHTML =
+          '<div class="success">' +
+            '<div class="verify-icon done-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>' +
+            "<h2>Your survey is live!</h2>" +
+            "<p><strong>" + esc(title) + "</strong> · " + n + " respondents · " + D.rupiah(pay) + " each · " + mins + " min</p>" +
+            "<p>Paid (demo): " + D.rupiah(total) + ". Matching students will see it in their Surveys tab.</p>" +
+            '<div class="form-foot"><a class="btn btn-primary btn-pill" href="my-gigs.html#posted">See it in My gigs</a>' +
+            '<a class="btn btn-outline btn-pill" href="surveys.html">Back to Surveys</a></div>' +
+          "</div>";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        D.toast("Survey posted");
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
