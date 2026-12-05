@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="app" data-page="me">
+<body class="app" data-page="me" data-role="auto">
   <!-- 5d. Student profile, shown to the student as "what clients see".
        Never show survey profile data (gender, religion and so on) here. -->
   <main class="app-main">
-    <div class="view-as">
+    <div class="view-as" id="view-as">
       <span><strong>This is what clients see.</strong> Your survey profile is never shown here.</span>
       <button class="link-btn" type="button" id="share">Copy profile link</button>
     </div>
@@ -23,9 +23,9 @@
         <span class="avatar" id="p-avatar">NR</span>
         <div>
           <h1 id="p-name">Najwan R.</h1>
-          <p><span class="pill green">✓ Verified student</span><span id="p-place">BINUS · Tangerang</span></p>
+          <p><span class="pill green" id="p-badge">✓ Verified student</span><span id="p-place">BINUS · Tangerang</span></p>
         </div>
-        <div class="profile-actions">
+        <div class="profile-actions" id="p-actions">
           <button class="btn btn-outline btn-pill" type="button" id="edit">Edit profile</button>
           <a class="btn btn-primary btn-pill" href="my-gigs.html#done">My certificates</a>
         </div>
@@ -77,34 +77,78 @@
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
   <script>
-    // 5d. Student profile (public view)
+    // 5d. Student profile.
+    // Student: their own profile ("this is what clients see").
+    // Client (or ?s=dimas): that student's public profile with Message and Invite.
     (function () {
       var D = DIENST, P = D.profile, esc = D.esc, me = D.me();
       function $(s) { return document.querySelector(s); }
-      var done = D.completedAll(), extra = done.length - D.completed.length;
+      var sid = new URLSearchParams(location.search).get("s");
+      var clientView = D.role === "client" || !!sid;
+      var a = clientView ? (D.applicant(sid) || D.applicant("najwan")) : null;
+      var isNajwan = !clientView || a.id === "najwan";
 
-      $("#p-avatar").textContent = me.initials;
-      $("#p-name").textContent = me.short;
-      document.title = me.short + " · Dienst";
-      $("#p-headline").textContent = P.headline;
-      $("#p-about").textContent = P.about;
-      $("#p-rating").textContent = D.studentStats.rating.toFixed(1);
-      $("#p-reviews").textContent = (D.studentStats.reviews + extra) + " reviews";
-      $("#p-gigs").textContent = D.studentStats.gigsDone + extra;
-      $("#p-certs").textContent = P.certificates + extra;
-      $("#p-skills").innerHTML = P.skills.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
-      $("#p-edu").textContent = P.education;
+      // Work history: Najwan has the full demo history, others get a short one (or none)
+      var done = isNajwan ? D.completedAll() : [];
+      var cc = D.clientCert();
+      if (clientView && cc && a.name === cc.student) done.unshift(cc);
+      if (clientView && !isNajwan && a.gigs > 0 && done.length === 0) {
+        done.push({ title: "Social media posts for a campus event", client: "HIMA " + a.major.split(" ")[0], month: "Nov 2026", rating: a.rating || 5,
+          cert: "DN-0" + (120 + a.gigs), quote: "Delivered on time and easy to work with." });
+      }
+      var extra = isNajwan ? done.length - D.completed.length : 0;
+
+      var name = clientView ? a.name : me.short;
+      $("#p-avatar").textContent = D.initials(name);
+      $("#p-name").textContent = name;
+      document.title = name + " · Dienst";
+      $("#p-badge").textContent = "✓ " + (clientView ? a.badge : "Verified student");
+      $("#p-place").textContent = clientView ? a.uni + " · " + a.city : "BINUS · Tangerang";
+      $("#p-headline").textContent = clientView ? a.headline : P.headline;
+      $("#p-about").textContent = clientView && !isNajwan ? a.pitch : P.about;
+
+      var rating = clientView && !isNajwan ? a.rating : D.studentStats.rating;
+      $("#p-rating").textContent = rating ? rating.toFixed(1) : "New";
+      $("#p-reviews").textContent = clientView && !isNajwan ? (a.gigs ? a.gigs + " reviews" : "No reviews yet") : (D.studentStats.reviews + extra) + " reviews";
+      $("#p-gigs").textContent = clientView && !isNajwan ? a.gigs : D.studentStats.gigsDone + extra;
+      $("#p-certs").textContent = clientView && !isNajwan ? a.gigs : P.certificates + extra;
+      $("#p-skills").innerHTML = (clientView ? a.skills : P.skills).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
+      $("#p-edu").textContent = clientView && !isNajwan ? a.uni + " · " + a.major : P.education;
       $("#p-since").textContent = P.memberSince;
-      $("#p-count").textContent = "Latest " + done.length + " of " + (D.studentStats.gigsDone + extra);
+      $("#p-count").textContent = done.length ? "Latest " + done.length : "";
 
-      $("#history").innerHTML = done.map(function (c) {
+      $("#history").innerHTML = done.length ? done.map(function (c) {
         return "<li>" +
           '<div class="history-top"><strong>' + esc(c.title) + "</strong>" +
           '<a class="link-arrow" href="certificate.html?id=' + c.cert + '" style="font-size:14px">Certificate</a></div>' +
           '<div class="history-meta">' + D.stars(c.rating) + " " + c.rating.toFixed(1) + " · " + esc(c.client) + " · " + esc(c.month) + "</div>" +
           "<blockquote>" + esc(c.quote) + "</blockquote>" +
           "</li>";
-      }).join("");
+      }).join("") : '<li><strong>No finished gigs yet</strong><p class="panel-sub">New talent: verified, but still waiting for a first gig. A small first gig is a great way to try them.</p></li>';
+
+      if (clientView) {
+        // What a client sees: no "this is what clients see" banner, and Message + Invite buttons
+        $("#view-as").remove();
+        if (!isNajwan) {
+          var kinds = ["", "video", "slides"];
+          $(".port-grid").innerHTML = a.skills.slice(0, 3).map(function (s, i) {
+            return '<div class="thumb ' + kinds[i] + '"><span>' + esc(s) + " sample</span></div>";
+          }).join("");
+        }
+        $("#p-actions").innerHTML =
+          '<a class="btn btn-outline btn-pill" href="messages.html?c=' + a.id + '">Message</a>' +
+          '<button class="btn btn-primary btn-pill" type="button" id="invite">Invite to a gig</button>';
+        $("#invite").addEventListener("click", function () {
+          this.disabled = true;
+          this.textContent = "Invited ✓";
+          D.toast(a.name + " got an invite to apply to your gig.");
+        });
+        if (D.role === "client") {
+          var nav = document.querySelector(".pill-nav a.active");
+          if (nav) nav.classList.remove("active");
+        }
+        return;
+      }
 
       $("#share").addEventListener("click", function () {
         D.toast("Demo: profile link copied (dienst.id/" + me.first.toLowerCase() + ")");

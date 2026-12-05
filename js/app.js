@@ -190,7 +190,7 @@
 
   // Reset demo: clear everything the demo saved, so the pitch starts fresh
   document.getElementById("reset-demo").addEventListener("click", function () {
-    ["Saved", "Applied", "Delivered", "Approved", "Reviewed", "Chats", "Read", "SurveysDone", "SurveyProfile", "Posted", "PostedSurveys", "Revision", "ClientApproved", "ClientNew"].forEach(function (k) {
+    ["Saved", "Applied", "Delivered", "Approved", "Reviewed", "Chats", "Read", "SurveysDone", "SurveyProfile", "Posted", "PostedSurveys", "Revision", "ClientApproved", "ClientNew", "Hired", "ClientReviewed"].forEach(function (k) {
       try { localStorage.removeItem("dienst" + k); } catch (e) { /* ignore */ }
     });
     location.reload();

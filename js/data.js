@@ -249,6 +249,37 @@ var DIENST = {
     ]
   },
 
+  // Applicants for the client's open gig (4d). All made up.
+  applicants: [
+    { id: "najwan", name: "Najwan R.", uni: "BINUS", major: "International Business", city: "Tangerang", rating: 4.8, gigs: 12, onTime: 100,
+      badge: "Verified student", top: true, applied: "2 days ago", skills: ["Canva", "PowerPoint", "Video edit", "CapCut", "Figma"],
+      headline: "Designer: pitch decks, brochures & video",
+      pitch: "I've made feed posts for 3 local brands, like the Instagram carousel for HIMA Akuntansi. I can send the first 3 posts in 4 days so you can check the style early." },
+    { id: "dimas", name: "Dimas A.", uni: "BINUS", major: "Visual Communication Design", city: "Jakarta", rating: null, gigs: 0, onTime: null,
+      badge: "Verified student", newTalent: true, applied: "1 day ago", skills: ["Illustrator", "Photoshop", "Canva"],
+      headline: "Illustration and social media design",
+      pitch: "I'm new on Dienst, but I design the posts for my HIMA every week. I reply fast and I'd love this to be my first gig." },
+    { id: "sari", name: "Sari W.", uni: "Universitas Indonesia", major: "Communication", city: "Depok", rating: 4.5, gigs: 3, onTime: 100,
+      badge: "Verified student", applied: "2 days ago", skills: ["Copywriting", "Canva", "English"],
+      headline: "Social media content and copywriting",
+      pitch: "I write and design posts together, so the captions match the pictures. I can also write the captions in English and Bahasa." },
+    { id: "kevin", name: "Kevin T.", uni: "Universitas Tarumanagara", major: "Visual Communication Design", city: "Jakarta", rating: 4.9, gigs: 7, onTime: 100,
+      badge: "Verified student", applied: "1 day ago", skills: ["Figma", "Photoshop", "Branding"],
+      headline: "Brand and feed design",
+      pitch: "Feed design is my favourite work. I'll make a simple style guide first, so all posts look like one family." },
+    { id: "aulia", name: "Aulia P.", uni: "Universitas Padjadjaran", major: "Business Administration", city: "Bandung", rating: 4.7, gigs: 5, onTime: 80,
+      badge: "Verified student", applied: "20 hours ago", skills: ["Canva", "Content planning"],
+      headline: "Content planner for small brands",
+      pitch: "I'm from Bandung and I know local brands well. I'll plan the 10 posts as a calendar before I design them." },
+    { id: "bagas", name: "Bagas R.", uni: "SMK Multimedia", major: "Graduate 18+", city: "Bekasi", rating: null, gigs: 1, onTime: 100,
+      badge: "Verified graduate", applied: "5 hours ago", skills: ["Photoshop", "Lightroom"],
+      headline: "Photo editing and simple design",
+      pitch: "I can edit your product photos so the colours look the same in every post, then add text and your logo." }
+  ],
+
+  // What the student says about the client after the client's review (5b, demo)
+  studentReviewOfClient: "Clear brief, fast feedback and paid on time. Would work with them again!",
+
   // Messages for clients (5a): chats with students
   clientChats: [
     { id: "najwan", name: "Najwan R.", gig: "In-progress gig", unread: true, time: "10:31",
@@ -350,7 +381,23 @@ DIENST.completedAll = function () {
   return list;
 };
 DIENST.findCompleted = function (id) {
-  return DIENST.completedAll().filter(function (c) { return c.id === id || c.cert === id; })[0];
+  var all = DIENST.completedAll();
+  var cc = DIENST.clientCert();
+  if (cc) all = all.concat(cc);
+  return all.filter(function (c) { return c.id === id || c.cert === id; })[0];
+};
+DIENST.applicant = function (id) {
+  return DIENST.applicants.filter(function (a) { return a.id === id; })[0];
+};
+// Certificate made when a client reviews a delivered gig (client side demo).
+// Needs the client's account type, so it reads the saved user directly.
+DIENST.clientCert = function () {
+  var r = DIENST.store.get("ClientReviewed", null);
+  if (!r) return null;
+  var a = DIENST.applicant(r.studentId) || {};
+  return { id: "client-" + r.studentId, title: r.title, client: r.client, delivered: r.date + " 2026", month: "Dec 2026", price: r.price,
+    rating: r.rating, cert: "DN-0163", kind: "design", quote: r.text || "Great work, delivered on time.",
+    student: a.name, school: a.uni };
 };
 
 // Applications sent in this demo (on top of the 3 in the data above)

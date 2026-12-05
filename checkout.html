@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm and pay · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="gigs" data-role="client">
+  <!-- 4e. Checkout. FAKE in the demo: no real payment, it just goes to a "Paid" screen. -->
+  <main class="app-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="client-home.html">My gigs</a><span>›</span><a href="review-applicants.html" id="crumb-gig">Applicants</a><span>›</span><span aria-current="page">Confirm and pay</span>
+    </nav>
+
+    <div class="two-col">
+      <section class="panel" id="pay-box">
+        <form id="pay-form" novalidate>
+          <h1 class="detail-title">Confirm and pay</h1>
+
+          <div class="gig-box">
+            <span class="avatar" id="st-avatar">NR</span>
+            <div><strong id="gig-title">10 Instagram posts</strong><small id="gig-sub">Najwan R. · due 20 Dec</small></div>
+          </div>
+
+          <ul class="bill">
+            <li><span>Gig price</span><strong id="b-price">Rp 900.000</strong></li>
+            <li><span>Service fee 10%</span><strong id="b-fee">Rp 90.000</strong></li>
+            <li class="total"><span>Total</span><strong id="b-total">Rp 990.000</strong></li>
+          </ul>
+
+          <fieldset class="roles pay-methods">
+            <legend>Pay with</legend>
+            <label class="role">
+              <input type="radio" name="method" value="QRIS" checked>
+              <span class="role-card">
+                <span class="role-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span>
+                <strong>QRIS</strong><small>Scan with any bank or e-wallet app</small>
+              </span>
+            </label>
+            <label class="role">
+              <input type="radio" name="method" value="Bank transfer">
+              <span class="role-card">
+                <span class="role-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg></span>
+                <strong>Bank transfer</strong><small>Virtual account number</small>
+              </span>
+            </label>
+            <label class="role">
+              <input type="radio" name="method" value="E-wallet">
+              <span class="role-card">
+                <span class="role-icon warm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>
+                <strong>E-wallet</strong><small>GoPay, OVO, DANA</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <button class="btn btn-primary btn-block btn-pill" type="submit" id="pay-btn">Pay Rp 990.000</button>
+          <div class="info-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+            <span>Dienst holds the money until you approve the work. Not happy? You get 1 free revision, or your money back.</span>
+          </div>
+        </form>
+      </section>
+
+      <aside class="stack sticky">
+        <section class="panel" id="student-card"></section>
+        <section class="panel panel-dark">
+          <h2 style="font-size:18px">What happens next</h2>
+          <ul class="side-list" style="margin-top:16px">
+            <li>The student is told right away and starts work.</li>
+            <li>You chat in Messages while they work.</li>
+            <li>They deliver, you approve, then you both leave a review.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+    <p class="demo-note app-note">Demo prototype: no real payment. Pressing Pay only shows the "Paid" screen.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 4e. Checkout (FAKE: no money moves)
+    (function () {
+      var D = DIENST, esc = D.esc;
+      function $(s) { return document.querySelector(s); }
+      var g = D.client.home.gigs.filter(function (x) { return x.status === "open"; })[0];
+      var a = D.applicant(new URLSearchParams(location.search).get("s")) || D.applicants[0];
+      var fee = Math.round(g.price * 0.1), total = g.price + fee;
+
+      $("#crumb-gig").textContent = g.title;
+      $("#st-avatar").textContent = D.initials(a.name);
+      $("#gig-title").textContent = g.title;
+      $("#gig-sub").textContent = a.name + " · due " + g.due;
+      $("#b-price").textContent = D.rupiah(g.price);
+      $("#b-fee").textContent = D.rupiah(fee);
+      $("#b-total").textContent = D.rupiah(total);
+      $("#pay-btn").textContent = "Pay " + D.rupiah(total);
+      $("#student-card").innerHTML =
+        '<p class="panel-sub" style="margin:0 0 12px">You are hiring</p>' +
+        '<div class="client-head"><span class="avatar">' + D.initials(a.name) + "</span><div><strong>" + esc(a.name) + "</strong><small>" + esc(a.uni) + " · " + esc(a.major) + "</small></div></div>" +
+        '<ul class="kv"><li><span>Rating</span><strong>' + (a.rating ? "★ " + a.rating.toFixed(1) : "New talent") + "</strong></li>" +
+        "<li><span>Gigs done</span><strong>" + a.gigs + "</strong></li>" +
+        '<li><span>Status</span><span class="verified">✓ ' + esc(a.badge) + "</span></li></ul>" +
+        '<a class="link-arrow" href="profile.html?s=' + a.id + '" style="margin-top:14px">View profile</a>';
+
+      function showPaid(h) {
+        var who = D.applicant(h.studentId) || a;
+        $("#pay-box").innerHTML =
+          '<div class="success">' +
+            '<div class="verify-icon done-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>' +
+            "<h2>Paid " + D.rupiah(h.total) + "</h2>" +
+            "<p>via " + esc(h.method) + " · " + esc(h.date) + ". Dienst holds the money until you approve the work.</p>" +
+            "<p><strong>" + esc(who.name) + "</strong> has been told and can start on <strong>" + esc(g.title) + "</strong> now.</p>" +
+            '<div class="form-foot"><a class="btn btn-primary btn-pill" href="messages.html?c=' + who.id + '">Message ' + esc(who.name.split(" ")[0]) + "</a>" +
+            '<a class="btn btn-outline btn-pill" href="client-home.html">Back to My gigs</a></div>' +
+            '<p class="demo-note">Receipt no. DN-PAY-' + String(h.total).slice(0, 4) + " (demo)</p>" +
+          "</div>";
+      }
+
+      var already = D.store.get("Hired", null);
+      if (already) { showPaid(already); return; }
+
+      $("#pay-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = $("#pay-btn");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="paying" aria-hidden="true"></span> Paying...';
+        var method = document.querySelector('input[name="method"]:checked').value;
+        setTimeout(function () {
+          var h = { studentId: a.id, method: method, total: total, date: D.today() };
+          D.store.set("Hired", h);
+          showPaid(h);
+          D.toast("Paid! " + a.name + " is hired.");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 1300);
+      });
+    })();
+  </script>
+</body>
+</html>

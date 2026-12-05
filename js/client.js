@@ -43,11 +43,28 @@
   // ---------- gig cards ----------
   var revision = D.store.get("Revision", false);
   var approved = D.store.get("ClientApproved", false);
+  var reviewed = D.store.get("ClientReviewed", null);
+  var hired = D.store.get("Hired", null);
+
+  // After Checkout: the open gig becomes "in progress" with the hired student
+  if (hired && !isNew) {
+    var who = D.applicant(hired.studentId);
+    gigs = gigs.map(function (g) {
+      if (g.status !== "open") return g;
+      return { status: "progress", title: g.title, student: who.name, studentRating: who.rating || 0, price: g.price, due: g.due,
+        progress: 0, chat: who.id, justHired: hired };
+    });
+    S = { spentThisMonth: S.spentThisMonth + hired.total, hired: S.hired + 1, rating: S.rating, reviews: S.reviews };
+    open -= 1; prog += 1;
+    $("#s-active-sub").textContent = open + " open · " + prog + " in progress · " + waiting + " to approve";
+    $("#s-spent").textContent = D.rupiahShort(S.spentThisMonth);
+    $("#s-hired").textContent = S.hired;
+  }
 
   function studentMini(g, extra) {
     return '<div class="student-mini"><span class="avatar">' + D.initials(g.student) + "</span>" +
       "<div><strong>" + esc(g.student) + ' <span class="pill green" style="margin-left:4px">Verified student</span></strong>' +
-      "<small>★ " + g.studentRating.toFixed(1) + " · due " + esc(g.due) + " · " + D.rupiah(g.price) + "</small></div>" + (extra || "") + "</div>";
+      "<small>" + (g.studentRating ? "★ " + g.studentRating.toFixed(1) : "New talent") + " · due " + esc(g.due) + " · " + D.rupiah(g.price) + "</small></div>" + (extra || "") + "</div>";
   }
 
   function card(g) {
@@ -57,23 +74,27 @@
         '<div class="counts"><div class="hot"><strong>' + g.applicants + "</strong><span>Applicants</span></div>" +
           "<div><strong>" + g.messaged + "</strong><span>Messaged</span></div><div><strong>" + g.hiredCount + "</strong><span>Hired</span></div></div>" +
         '<div class="cgig-actions">' + (g.applicants
-          ? '<button class="btn btn-primary btn-pill" type="button" data-soon="Review applicants">Review applicants <span class="arrow">→</span></button>'
+          ? '<a class="btn btn-primary btn-pill" href="review-applicants.html">Review applicants <span class="arrow">→</span></a>'
           : '<span class="panel-sub" style="margin-right:auto">Verified students usually apply within a day.</span>') +
         "</div></article>";
     }
     if (g.status === "progress") {
       return '<article class="cgig">' +
-        '<div class="cgig-top"><div><h3>' + esc(g.title) + '</h3><p class="cgig-meta"><span class="pill">In progress</span>' + g.progress + "% done</p></div></div>" +
+        '<div class="cgig-top"><div><h3>' + esc(g.title) + '</h3><p class="cgig-meta"><span class="pill">In progress</span>' + (g.justHired ? "Hired " + esc(g.justHired.date) + " · paid " + D.rupiah(g.justHired.total) + " via " + esc(g.justHired.method) : g.progress + "% done") + "</p></div></div>" +
         studentMini(g, '<div class="progress-line"><span style="width:' + g.progress + '%"></span></div>') +
         '<div class="cgig-actions"><a class="btn btn-outline btn-pill" href="messages.html?c=' + g.chat + '">Chat</a></div></article>';
     }
     // delivered: waiting for the client
-    var state = approved
+    var state = reviewed
+      ? '<span class="pill green">Done · both reviews in · certificate made</span>'
+      : approved
       ? '<span class="pill green">Approved · paid to ' + esc(g.student) + "</span>"
       : revision ? '<span class="pill">Revision asked · ' + esc(g.student) + " is fixing it</span>"
       : '<span class="pill peach">Delivered ' + esc(g.delivered) + " · waiting for you</span>";
-    var actions = approved
-      ? '<a class="btn btn-outline btn-pill" href="messages.html?c=' + g.chat + '">Chat</a>'
+    var actions = reviewed
+      ? '<a class="btn btn-outline btn-pill" href="profile.html?s=' + g.chat + '">View profile</a><a class="btn btn-primary btn-pill" href="certificate.html?id=DN-0163">See certificate</a>'
+      : approved
+      ? '<a class="btn btn-primary btn-pill" href="client-review.html">Leave a review <span class="arrow">→</span></a>'
       : '<button class="btn btn-outline btn-pill" type="button" id="ask-revision"' + (revision ? " disabled" : "") + ">Ask revision</button>" +
         '<button class="btn btn-primary btn-pill" type="button" id="approve">Approve &amp; review</button>';
     return '<article class="cgig' + (approved ? "" : " waiting") + '">' +
@@ -98,8 +119,7 @@
     }
     if (e.target.closest("#approve")) {
       D.store.set("ClientApproved", true);
-      D.toast("Approved! Money released to the student. Review screen comes next.");
-      setTimeout(function () { location.reload(); }, 1200);
+      location.href = "client-review.html";
     }
   });
 

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review applicants · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="gigs" data-role="client">
+  <!-- 4d. Review applicants + hire. Hire goes to Checkout (4e). -->
+  <main class="app-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="client-home.html">My gigs</a><span>›</span><span aria-current="page" id="crumb">10 Instagram posts</span>
+    </nav>
+
+    <div class="page-head" style="margin-top:4px">
+      <div>
+        <h1 id="title">10 Instagram posts</h1>
+        <p id="sub">6 applicants · Rp 900.000 · due 20 Dec</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <section aria-label="Applicants">
+        <div class="filter-bar">
+          <div class="light-tabs" role="tablist" aria-label="Sort applicants" style="margin:0">
+            <button role="tab" data-sort="best" aria-selected="true">Best match</button>
+            <button role="tab" data-sort="rating" aria-selected="false">Highest rated</button>
+            <button role="tab" data-sort="new" aria-selected="false">New talent</button>
+          </div>
+          <span class="panel-sub" id="showing"></span>
+        </div>
+        <div id="hired-banner"></div>
+        <div class="rows" id="list"></div>
+      </section>
+
+      <aside class="stack sticky">
+        <section class="panel">
+          <p class="panel-sub" style="margin:0 0 6px">Your gig</p>
+          <h2 id="side-title">10 Instagram posts</h2>
+          <ul class="kv">
+            <li><span>Price</span><strong id="side-price">Rp 900.000</strong></li>
+            <li><span>Deadline</span><strong id="side-due">20 Dec</strong></li>
+            <li><span>You pay when you hire</span><strong id="side-total">Rp 990.000</strong></li>
+          </ul>
+        </section>
+        <section class="panel panel-dark">
+          <h2 style="font-size:18px">How to pick</h2>
+          <ul class="side-list" style="margin-top:16px">
+            <li>Every applicant is a verified student or graduate.</li>
+            <li>Message 2 or 3 before you hire. Ask for a sample.</li>
+            <li>New talent has no reviews yet, but often tries the hardest.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+    <p class="demo-note app-note">Demo prototype: sample students. Their names and work are made up.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 4d. Review applicants (fake data from js/data.js)
+    (function () {
+      var D = DIENST, esc = D.esc;
+      function $(s) { return document.querySelector(s); }
+      var g = D.client.home.gigs.filter(function (x) { return x.status === "open"; })[0];
+      var hired = D.store.get("Hired", null);
+      var sort = "best";
+
+      document.title = "Applicants · " + g.title + " · Dienst";
+      $("#crumb").textContent = g.title;
+      $("#title").textContent = g.title;
+      $("#side-title").textContent = g.title;
+      $("#sub").textContent = g.applicants + " applicants · " + D.rupiah(g.price) + " · due " + g.due;
+      $("#side-price").textContent = D.rupiah(g.price);
+      $("#side-due").textContent = g.due;
+      $("#side-total").textContent = D.rupiah(Math.round(g.price * 1.1));
+      var shown = Math.min(g.applicants, D.applicants.length);
+      $("#showing").textContent = "Showing " + shown + " of " + g.applicants + (g.applicants > shown ? " (demo)" : "");
+
+      if (hired) {
+        var h = D.applicant(hired.studentId);
+        $("#hired-banner").innerHTML = '<div class="info-box" style="margin:0 0 14px;background:#E3F6EA"><span>✓ You hired <strong>' + esc(h.name) +
+          "</strong> on " + esc(hired.date) + ". The gig is now in progress. Other applicants get a kind \"not picked this time\" message.</span></div>";
+      }
+
+      function score(a) { return (a.rating || 4.3) * 10 + Math.min(a.gigs, 10) + (a.top ? 5 : 0); }
+
+      function render() {
+        var list = D.applicants.slice(0, shown);
+        if (sort === "best") list.sort(function (a, b) { return score(b) - score(a); });
+        if (sort === "rating") list.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
+        if (sort === "new") list.sort(function (a, b) { return a.gigs - b.gigs; });
+
+        $("#list").innerHTML = list.map(function (a) {
+          var isHired = hired && hired.studentId === a.id;
+          var chips = '<span class="pill green">✓ ' + esc(a.badge) + "</span>" +
+            (a.top ? '<span class="pill peach">Top rated</span>' : "") +
+            (a.newTalent || !a.rating ? '<span class="pill peach">New talent</span>' : "");
+          var stats = (a.rating ? "<span><b>★ " + a.rating.toFixed(1) + "</b></span>" : "<span>No reviews yet</span>") +
+            "<span><b>" + a.gigs + "</b> gigs done</span>" +
+            (a.onTime !== null ? "<span><b>" + a.onTime + "%</b> on time</span>" : "") +
+            "<span>" + esc(a.uni) + " · " + esc(a.major) + "</span>";
+          var hireBtn = hired
+            ? (isHired ? '<span class="btn btn-primary btn-pill" aria-disabled="true">Hired ✓</span>' : "")
+            : '<a class="btn btn-primary btn-pill" href="checkout.html?s=' + a.id + '">Hire</a>';
+          return '<article class="applicant' + (isHired ? " picked" : "") + '">' +
+            '<span class="avatar">' + D.initials(a.name) + "</span>" +
+            "<div>" +
+              '<div class="ap-name"><strong>' + esc(a.name) + "</strong>" + chips + "</div>" +
+              '<div class="ap-stats">' + stats + "</div>" +
+              '<p class="ap-pitch">"' + esc(a.pitch) + '"</p>' +
+              '<div class="tag-row" style="margin-top:10px">' + a.skills.map(function (s) { return '<span class="pill grey">' + esc(s) + "</span>"; }).join("") + "</div>" +
+            "</div>" +
+            '<div class="ap-actions">' + hireBtn +
+              '<a class="btn btn-outline btn-pill" href="messages.html?c=' + a.id + '">Message</a>' +
+              '<a class="btn btn-outline btn-pill" href="profile.html?s=' + a.id + '">View profile</a>' +
+            "</div></article>";
+        }).join("");
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"), function (b) {
+        b.addEventListener("click", function () {
+          sort = b.getAttribute("data-sort");
+          document.querySelectorAll("[data-sort]").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
+          render();
+        });
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
