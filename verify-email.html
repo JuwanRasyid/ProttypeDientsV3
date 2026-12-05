@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check your student email · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth">
+    <main class="auth-main">
+      <header class="auth-top">
+        <a href="index.html" class="logo"><img src="images/logo-dienst.png" alt="Dienst home" width="427" height="77"></a>
+        <a href="signup.html" class="back-link">← Back</a>
+      </header>
+
+      <!-- 2b. Verify student email -->
+      <div class="auth-box">
+        <ol class="progress" aria-label="Sign-up steps">
+          <li class="done">Account</li>
+          <li class="current">Verify email</li>
+          <li>Start working</li>
+        </ol>
+
+        <div class="verify-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+        </div>
+        <h1>Check your student email</h1>
+        <p class="auth-sub">We sent a 6-digit code to <strong id="sent-to">your .ac.id email</strong>.</p>
+
+        <form id="code-form" action="student-home.html" novalidate>
+          <fieldset class="code-boxes">
+            <legend class="sr-only">6-digit code</legend>
+            <input type="text" inputmode="numeric" aria-label="Digit 1" autocomplete="one-time-code" required>
+            <input type="text" inputmode="numeric" aria-label="Digit 2" required>
+            <input type="text" inputmode="numeric" aria-label="Digit 3" required>
+            <input type="text" inputmode="numeric" aria-label="Digit 4" required>
+            <input type="text" inputmode="numeric" aria-label="Digit 5" required>
+            <input type="text" inputmode="numeric" aria-label="Digit 6" required>
+          </fieldset>
+          <p class="field-error center" id="code-error"></p>
+
+          <input type="hidden" name="new" value="1">
+          <button type="submit" class="btn btn-primary btn-block">Verify <span class="arrow">→</span></button>
+        </form>
+
+        <p class="auth-switch">Didn't get it? <button type="button" class="link-btn" id="resend">Send again</button></p>
+        <p class="resend-note" id="resend-note" hidden>New code sent. Check your inbox and spam folder.</p>
+
+        <div class="next-badge">
+          <span class="badge-verified">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Next: Verified badge on your profile
+          </span>
+        </div>
+
+        <p class="demo-note">Demo prototype: any 6 digits will work.</p>
+      </div>
+    </main>
+
+    <aside class="auth-side" aria-hidden="true">
+      <div class="auth-side-inner">
+        <span class="stripes"><i></i><i></i><i></i></span>
+        <h2>Only verified<br>students do<br><span class="sky">the work.</span></h2>
+        <ul class="side-list">
+          <li>Your .ac.id email proves you're a real student</li>
+          <li>Clients see the Verified badge on your profile</li>
+          <li>Verified students get hired faster</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

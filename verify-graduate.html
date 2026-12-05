@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify you graduated · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth">
+    <main class="auth-main">
+      <header class="auth-top">
+        <a href="index.html" class="logo"><img src="images/logo-dienst.png" alt="Dienst home" width="427" height="77"></a>
+        <a href="signup.html" class="back-link">← Back</a>
+      </header>
+
+      <!-- 2c. Verify as a graduate (18+) -->
+      <div class="auth-box">
+        <ol class="progress" aria-label="Sign-up steps">
+          <li class="done">Account</li>
+          <li class="current">Verify</li>
+          <li>Start working</li>
+        </ol>
+
+        <div id="grad-form-wrap">
+          <h1>Verify you graduated</h1>
+          <p class="auth-sub">For graduates 18+ without a university email.</p>
+
+          <form id="grad-form" novalidate>
+            <label class="upload">
+              <input type="file" name="ijazah" accept="image/*,.pdf" required>
+              <span class="upload-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span>
+              <span class="upload-text">
+                <strong>Upload your ijazah or SKL</strong>
+                <small class="upload-name">Photo or PDF · click to choose</small>
+              </span>
+            </label>
+            <p class="field-error" data-for="ijazah"></p>
+
+            <label class="upload">
+              <input type="file" name="selfie" accept="image/*" required>
+              <span class="upload-icon warm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 012-2h2l2-2h4l2 2h2a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+              <span class="upload-text">
+                <strong>Selfie holding your KTP</strong>
+                <small class="upload-name">We only check your name and age</small>
+              </span>
+            </label>
+            <p class="field-error" data-for="selfie"></p>
+
+            <button type="submit" class="btn btn-primary btn-block">Send for approval <span class="arrow">→</span></button>
+          </form>
+
+          <div class="info-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            <p>The Dienst team checks it within 2 days. <strong>Under 18:</strong> coming later, with parent consent.</p>
+          </div>
+        </div>
+
+        <!-- Shown after sending (fake) -->
+        <div id="grad-sent" class="sent" hidden>
+          <div class="verify-icon done-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+          </div>
+          <h1>Sent for approval</h1>
+          <p class="auth-sub">Thanks! The Dienst team will check your documents within 2 days. We'll email you when you're verified.</p>
+          <a href="index.html" class="btn btn-outline btn-block">Back to home</a>
+        </div>
+
+        <p class="demo-note">Demo prototype: files are not uploaded anywhere.</p>
+      </div>
+    </main>
+
+    <aside class="auth-side" aria-hidden="true">
+      <div class="auth-side-inner">
+        <span class="stripes"><i></i><i></i><i></i></span>
+        <h2>No university email?<br><span class="sky">No problem.</span></h2>
+        <ul class="side-list">
+          <li>Open to high school graduates aged 18+</li>
+          <li>Your documents are only used to verify you</li>
+          <li>They're never shown on your public profile</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

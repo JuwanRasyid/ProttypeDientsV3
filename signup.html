@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up or log in · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth">
+    <!-- Left: the form -->
+    <main class="auth-main">
+      <header class="auth-top">
+        <a href="index.html" class="logo"><img src="images/logo-dienst.png" alt="Dienst home" width="427" height="77"></a>
+        <a href="index.html" class="back-link">← Back to home</a>
+      </header>
+
+      <div class="auth-box">
+        <!-- Tabs: Sign up / Log in (works without JavaScript: signup.html#login opens Log in) -->
+        <nav class="auth-tabs" aria-label="Sign up or log in">
+          <a href="#signup" class="tab-signup">Sign up</a>
+          <a href="#login" class="tab-login">Log in</a>
+        </nav>
+
+        <!-- 2a. Sign up -->
+        <section id="signup" class="auth-panel panel-signup">
+          <h1>Create your account</h1>
+          <p class="auth-sub">Free to join. Takes about a minute.</p>
+
+          <form id="signup-form" action="verify-email.html" novalidate>
+            <fieldset class="roles">
+              <legend>I want to</legend>
+
+              <label class="role">
+                <input type="radio" name="role" value="client" checked>
+                <span class="role-card">
+                  <span class="role-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></span>
+                  <strong>Hire students</strong>
+                  <small>Any email</small>
+                </span>
+              </label>
+
+              <label class="role">
+                <input type="radio" name="role" value="student">
+                <span class="role-card">
+                  <span class="role-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+                  <strong>Work: university student</strong>
+                  <small>.ac.id email</small>
+                </span>
+              </label>
+
+              <label class="role">
+                <input type="radio" name="role" value="graduate">
+                <span class="role-card">
+                  <span class="role-icon warm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+                  <strong>Work: graduate 18+</strong>
+                  <small>Ijazah or SKL</small>
+                </span>
+              </label>
+            </fieldset>
+
+            <div class="field">
+              <label for="su-name">Full name</label>
+              <input id="su-name" name="name" type="text" autocomplete="name" placeholder="e.g. Dimas Aditya" required>
+              <p class="field-error" data-for="su-name"></p>
+            </div>
+
+            <div class="field">
+              <label for="su-email">Email</label>
+              <input id="su-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+              <p class="field-hint" id="email-hint">Any email works for clients.</p>
+              <p class="field-error" data-for="su-email"></p>
+            </div>
+
+            <div class="field">
+              <label for="su-pass">Password</label>
+              <div class="pass-wrap">
+                <input id="su-pass" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                <button type="button" class="show-pass" aria-label="Show password">Show</button>
+              </div>
+              <p class="field-error" data-for="su-pass"></p>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="su-terms" name="terms" required>
+              <span>I agree to the <a href="#">Terms</a>: <strong>real work, not graded work.</strong> No school assignments or exams.</span>
+            </label>
+            <p class="field-error" data-for="su-terms"></p>
+
+            <button type="submit" class="btn btn-primary btn-block">Continue <span class="arrow">→</span></button>
+            <p class="auth-switch">Already have an account? <a href="#login">Log in</a></p>
+          </form>
+        </section>
+
+        <!-- Log in -->
+        <section id="login" class="auth-panel panel-login">
+          <h1>Welcome back</h1>
+          <p class="auth-sub">Log in to see your gigs and messages.</p>
+
+          <form id="login-form" action="index.html" novalidate>
+            <div class="field">
+              <label for="li-email">Email</label>
+              <input id="li-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+              <p class="field-error" data-for="li-email"></p>
+            </div>
+
+            <div class="field">
+              <label for="li-pass">Password</label>
+              <div class="pass-wrap">
+                <input id="li-pass" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                <button type="button" class="show-pass" aria-label="Show password">Show</button>
+              </div>
+              <p class="field-error" data-for="li-pass"></p>
+            </div>
+
+            <div class="login-row">
+              <label class="check check-small"><input type="checkbox" name="remember"> <span>Remember me</span></label>
+              <a href="#">Forgot password?</a>
+            </div>
+
+            <fieldset class="login-as">
+              <legend>Demo: log in as</legend>
+              <label><input type="radio" name="as" value="student" checked> <span>Student</span></label>
+              <label><input type="radio" name="as" value="client"> <span>Client</span></label>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-block">Log in <span class="arrow">→</span></button>
+            <p class="auth-switch">New to Dienst? <a href="#signup">Create a free account</a></p>
+          </form>
+        </section>
+
+        <p class="demo-note">Demo prototype: no real accounts are created.</p>
+      </div>
+    </main>
+
+    <!-- Right: brand panel (laptop only) -->
+    <aside class="auth-side" aria-hidden="true">
+      <div class="auth-side-inner">
+        <span class="stripes"><i></i><i></i><i></i></span>
+        <h2>Real work.<br>Real reviews.<br><span class="sky">Real proof.</span></h2>
+
+        <div class="glass glass-static">
+          <div class="row">
+            <div class="avatar">NR</div>
+            <div>
+              <div class="name">Najwan R.</div>
+              <span class="badge-verified">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Verified student
+              </span>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong><span class="star">★</span> 4.8</strong>rating</div>
+            <div class="stat"><strong>12</strong>gigs done</div>
+          </div>
+        </div>
+
+        <ul class="side-list">
+          <li>Students keep 100% of the gig price</li>
+          <li>Money held until the client approves</li>
+          <li>Every job becomes a verified certificate</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
