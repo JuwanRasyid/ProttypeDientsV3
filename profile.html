@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My profile · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="me">
+  <!-- 5d. Student profile, shown to the student as "what clients see".
+       Never show survey profile data (gender, religion and so on) here. -->
+  <main class="app-main">
+    <div class="view-as">
+      <span><strong>This is what clients see.</strong> Your survey profile is never shown here.</span>
+      <button class="link-btn" type="button" id="share">Copy profile link</button>
+    </div>
+
+    <section class="panel">
+      <div class="profile-head">
+        <span class="avatar" id="p-avatar">NR</span>
+        <div>
+          <h1 id="p-name">Najwan R.</h1>
+          <p><span class="pill green">✓ Verified student</span><span id="p-place">BINUS · Tangerang</span></p>
+        </div>
+        <div class="profile-actions">
+          <button class="btn btn-outline btn-pill" type="button" id="edit">Edit profile</button>
+          <a class="btn btn-primary btn-pill" href="my-gigs.html#done">My certificates</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col" style="margin-top:20px">
+      <!-- Right column in the wireframe: headline, about, portfolio, work history -->
+      <div class="stack">
+        <section class="panel">
+          <h2 id="p-headline">Designer: pitch decks, brochures &amp; video</h2>
+          <p class="panel-sub" id="p-about" style="font-size:15px;margin-top:10px"></p>
+
+          <h3 class="side-h">Portfolio</h3>
+          <div class="port-grid">
+            <div class="thumb slides"><span>Pitch deck</span></div>
+            <div class="thumb"><span>Travel brochure</span></div>
+            <div class="thumb video"><span>Menu teaser</span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title" style="margin:0"><h2>Work history</h2><span class="panel-sub" id="p-count"></span></div>
+          <ul class="history" id="history"></ul>
+        </section>
+      </div>
+
+      <!-- Left column in the wireframe: numbers, skills, education -->
+      <aside class="stack sticky">
+        <section class="panel">
+          <div class="big-stats">
+            <div><strong><span class="star">★</span> <span id="p-rating">4.8</span></strong><span id="p-reviews">12 reviews</span></div>
+            <div><strong>100%</strong><span>On time</span></div>
+            <div><strong id="p-gigs">12</strong><span>Gigs done</span></div>
+            <div><strong id="p-certs">12</strong><span>Certificates</span></div>
+          </div>
+          <h3 class="side-h">Skills</h3>
+          <div class="skill-list" id="p-skills"></div>
+          <h3 class="side-h">Education</h3>
+          <p class="panel-sub" id="p-edu" style="margin-top:4px"></p>
+          <h3 class="side-h">Member since</h3>
+          <p class="panel-sub" id="p-since" style="margin-top:4px"></p>
+        </section>
+      </aside>
+    </div>
+    <p class="demo-note app-note">Demo prototype: sample reviews and work.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 5d. Student profile (public view)
+    (function () {
+      var D = DIENST, P = D.profile, esc = D.esc, me = D.me();
+      function $(s) { return document.querySelector(s); }
+      var done = D.completedAll(), extra = done.length - D.completed.length;
+
+      $("#p-avatar").textContent = me.initials;
+      $("#p-name").textContent = me.short;
+      document.title = me.short + " · Dienst";
+      $("#p-headline").textContent = P.headline;
+      $("#p-about").textContent = P.about;
+      $("#p-rating").textContent = D.studentStats.rating.toFixed(1);
+      $("#p-reviews").textContent = (D.studentStats.reviews + extra) + " reviews";
+      $("#p-gigs").textContent = D.studentStats.gigsDone + extra;
+      $("#p-certs").textContent = P.certificates + extra;
+      $("#p-skills").innerHTML = P.skills.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
+      $("#p-edu").textContent = P.education;
+      $("#p-since").textContent = P.memberSince;
+      $("#p-count").textContent = "Latest " + done.length + " of " + (D.studentStats.gigsDone + extra);
+
+      $("#history").innerHTML = done.map(function (c) {
+        return "<li>" +
+          '<div class="history-top"><strong>' + esc(c.title) + "</strong>" +
+          '<a class="link-arrow" href="certificate.html?id=' + c.cert + '" style="font-size:14px">Certificate</a></div>' +
+          '<div class="history-meta">' + D.stars(c.rating) + " " + c.rating.toFixed(1) + " · " + esc(c.client) + " · " + esc(c.month) + "</div>" +
+          "<blockquote>" + esc(c.quote) + "</blockquote>" +
+          "</li>";
+      }).join("");
+
+      $("#share").addEventListener("click", function () {
+        D.toast("Demo: profile link copied (dienst.id/" + me.first.toLowerCase() + ")");
+      });
+      $("#edit").addEventListener("click", function () {
+        D.toast("Editing your profile comes later in the prototype.");
+      });
+    })();
+  </script>
+</body>
+</html>

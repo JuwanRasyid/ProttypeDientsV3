@@ -16,7 +16,6 @@
   var firstName = (user.name || "there").split(" ")[0];
   var isNew = new URLSearchParams(location.search).get("new") === "1";
 
-  $("#me-avatar").textContent = D.initials(user.name);
   $("#greeting").textContent = isNew
     ? "Welcome to Dienst, " + firstName + "! Start with a small gig to earn your first review."
     : "Hi " + firstName + ", here are gigs picked for you.";
@@ -75,6 +74,20 @@
     fill("activePrice", D.rupiah(A.price));
     fill("activeProgressText", A.progress + "%");
     $('[data-fill="activeProgress"]').style.width = A.progress + "%";
+
+    // Demo loop: Deliver -> client approves -> review -> certificate
+    var stage = D.activeStage();
+    var foot = $("#card-active .active-foot");
+    if (stage === "delivered") {
+      $('[data-fill="activeProgress"]').style.width = "100%";
+      foot.innerHTML = '<span class="muted-light">Delivered · waiting for approval</span><a href="my-gigs.html" class="btn btn-light btn-small btn-pill">View</a>';
+    } else if (stage === "approved") {
+      $('[data-fill="activeProgress"]').style.width = "100%";
+      foot.innerHTML = '<span class="muted-light">Approved · paid to you</span><a href="review.html" class="btn btn-light btn-small btn-pill">Review</a>';
+    } else if (stage === "reviewed") {
+      $('[data-fill="activeProgress"]').style.width = "100%";
+      foot.innerHTML = '<span class="muted-light">Done · certificate ready</span><a href="certificate.html?id=DN-0160" class="btn btn-light btn-small btn-pill">Certificate</a>';
+    }
   }
 
   // Small line chart with dots and a soft area under it
@@ -101,13 +114,16 @@
     Design: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/></svg>',
     Video: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>',
     Slides: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>',
-    Writing: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>'
+    Writing: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+    Other: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>'
   };
+  var applied = D.store.get("Applied", {});
+  D.applications.forEach(function (a) { if (!applied[a.gigId]) applied[a.gigId] = { date: a.applied }; });
   var BOOKMARK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>';
 
   var saved = loadSaved();
   var state = { tab: "best", selectedId: null };
-  var appsLeft = isNew ? S.applicationsPerWeek : S.applicationsLeft;
+  var appsLeft = isNew ? S.applicationsPerWeek : D.appsLeft();
   $("#apps-left").innerHTML = "<strong>" + appsLeft + "</strong> of " + S.applicationsPerWeek + " applications left";
 
   function loadSaved() {
@@ -148,6 +164,7 @@
   }
 
   function chipFor(g) {
+    if (applied[g.id] && !isNew) return '<span class="gi-chip">Applied</span>';
     if (g.firstGig) return '<span class="gi-chip peach">Good first gig</span>';
     if (g.newClient) return '<span class="gi-chip">New client</span>';
     return '<span class="gi-chip">' + esc(g.applicants.replace(" applicants", "")) + ' applied</span>';
@@ -210,11 +227,13 @@
       '<div class="gp-foot">' +
         '<div class="gp-facts">' +
           '<div><span>Applicants</span><strong>' + esc(g.applicants.replace(" applicants", "")) + '</strong></div>' +
-          '<div><span>Uses</span><strong>1 of your ' + appsLeft + ' applications</strong></div>' +
+          (applied[g.id] && !isNew
+            ? '<div><span>Your application</span><strong>Sent ' + esc(applied[g.id].date) + '</strong></div>'
+            : '<div><span>Uses</span><strong>1 of your ' + appsLeft + ' applications</strong></div>') +
         '</div>' +
         '<div class="gp-actions">' +
           '<button type="button" class="round-btn" id="save-btn" aria-pressed="' + isSaved + '" aria-label="' + (isSaved ? "Remove from saved" : "Save gig") + '">' + BOOKMARK + '</button>' +
-          '<a class="btn btn-white" href="gig-detail.html?id=' + encodeURIComponent(g.id) + '">View &amp; apply <span class="arrow">→</span></a>' +
+          '<a class="btn btn-white" href="gig-detail.html?id=' + encodeURIComponent(g.id) + '">' + (applied[g.id] && !isNew ? "View gig" : "View &amp; apply") + ' <span class="arrow">→</span></a>' +
         '</div>' +
       '</div>';
 

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My gigs · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="gigs">
+  <!-- Student "My gigs". Not in the wireframes: designed to link Deliver work, applications and certificates. -->
+  <main class="app-main">
+    <div class="page-head">
+      <div>
+        <h1>My gigs</h1>
+        <p>Your active work, your applications and everything you finished.</p>
+      </div>
+      <div class="head-actions">
+        <a href="student-home.html" class="btn btn-primary btn-pill">Find more gigs <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <section class="mini-stats" aria-label="Your numbers">
+      <article class="stat-card">
+        <div class="stat-top"><span>Earned on Dienst</span><span class="stat-icon warm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2-3-2s-3 .8-3 2.2c0 3 6 1.6 6 4.6 0 1.4-1.3 2.2-3 2.2s-3-.7-3-2"/></svg></span></div>
+        <div class="stat-big" id="s-earned">Rp 10,65 jt</div>
+        <div class="stat-change">Since September · you keep 100%</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>Applications this week</span><span class="stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span></div>
+        <div class="stat-big" id="s-apps">3 of 10</div>
+        <div class="stat-change">New ones every Monday</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>Certificates</span><span class="stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span></div>
+        <div class="stat-big" id="s-certs">12</div>
+        <div class="stat-change">One for every finished gig</div>
+      </article>
+    </section>
+
+    <!-- Active gig: the dark panel -->
+    <section class="panel panel-dark" id="active" aria-label="Active gig"></section>
+
+    <section style="margin-top:28px">
+      <div class="light-tabs" role="tablist" aria-label="Gig lists">
+        <button role="tab" data-tab="applied" aria-selected="true">Applications <span class="tab-count" id="c-applied">3</span></button>
+        <button role="tab" data-tab="done" aria-selected="false">Completed <span class="tab-count" id="c-done">4</span></button>
+      </div>
+      <div class="rows" id="list"></div>
+    </section>
+
+    <p class="demo-note app-note">Demo prototype: sample gigs and money. Use the settings menu › Reset demo to start over.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/my-gigs.js"></script>
+</body>
+</html>

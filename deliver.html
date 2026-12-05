@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deliver your work · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="gigs">
+  <!-- 3d. Deliver work -->
+  <main class="app-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="my-gigs.html">My gigs</a><span>›</span><span aria-current="page" class="js-title">30s product video</span>
+    </nav>
+
+    <div class="two-col">
+      <section class="panel" id="deliver-box" aria-labelledby="deliver-title">
+        <form id="deliver-form" novalidate>
+          <h1 class="detail-title" id="deliver-title">Deliver your work</h1>
+          <p class="detail-meta"><span class="pill">Due <span class="js-due">18 Dec</span></span><span class="pill peach js-price">Rp 1.200.000</span><span class="js-client">for Kopi Senja</span></p>
+
+          <label class="upload" for="files" style="margin-top:28px">
+            <input type="file" id="files" name="files" multiple>
+            <span class="upload-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span>
+            <span class="upload-text"><strong>Drop files here</strong><small class="upload-name">or click to choose · any file type</small></span>
+          </label>
+
+          <div class="field">
+            <label for="link">Or paste a link</label>
+            <input id="link" name="link" type="url" placeholder="https://drive.google.com/...">
+            <p class="field-hint">A Google Drive link is fine. Make sure "anyone with the link" can view it.</p>
+          </div>
+          <p class="field-error" id="files-error"></p>
+
+          <div class="field">
+            <label for="note">Short note to the client</label>
+            <textarea id="note" name="note" maxlength="400" placeholder="Hi! Here is the final video in 9:16 and 1:1. I added your new logo at the end..."></textarea>
+          </div>
+          <button type="button" class="link-btn" id="fill-demo">Demo: fill this in for me</button>
+
+          <div class="form-foot">
+            <button class="btn btn-primary btn-pill" type="submit">Send for approval <span class="arrow">→</span></button>
+            <small>Client has 3 days to approve or ask for 1 revision</small>
+          </div>
+        </form>
+      </section>
+
+      <aside class="stack sticky">
+        <section class="panel">
+          <p class="panel-sub" style="margin:0 0 6px">The brief</p>
+          <h2 class="js-title">30s product video</h2>
+          <p class="panel-sub" id="brief" style="margin-top:10px"></p>
+          <ul class="kv">
+            <li><span>Final files</span><strong id="deliverable"></strong></li>
+            <li><span>Started</span><strong id="started"></strong></li>
+            <li><span>Revisions</span><strong>1 free</strong></li>
+          </ul>
+        </section>
+        <section class="panel panel-dark">
+          <h2 style="font-size:18px">Before you send</h2>
+          <ul class="side-list" style="margin-top:16px">
+            <li>Check the file sizes and formats from the brief.</li>
+            <li>Test that your link opens in a private window.</li>
+            <li>Say thanks. Kind notes get better reviews.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <p class="demo-note app-note">Demo prototype: files are not really uploaded.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 3d. Deliver work (fake: nothing is uploaded, the delivery is saved in this browser)
+    (function () {
+      var D = DIENST, A = D.activeGig, esc = D.esc;
+      function $(s) { return document.querySelector(s); }
+      document.querySelectorAll(".js-title").forEach(function (el) { el.textContent = A.title; });
+      $(".js-due").textContent = A.due;
+      $(".js-price").textContent = D.rupiah(A.price);
+      $(".js-client").textContent = "for " + A.client;
+      $("#brief").textContent = A.brief;
+      $("#deliverable").textContent = A.deliverable;
+      $("#started").textContent = A.started;
+
+      function showSent(d) {
+        $("#deliver-box").innerHTML =
+          '<div class="success">' +
+            '<div class="verify-icon done-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>' +
+            "<h2>Sent to " + esc(A.client) + "!</h2>" +
+            "<p>Delivered " + esc(d.date) + ". " + esc(A.client) + " has 3 days to approve or ask for 1 revision. " +
+            "If they don't answer in 3 days, it's approved automatically.</p>" +
+            '<div class="form-foot"><a class="btn btn-primary btn-pill" href="my-gigs.html">Back to My gigs</a>' +
+            '<a class="btn btn-outline btn-pill" href="messages.html?c=kopi-senja">Message ' + esc(A.client) + "</a></div>" +
+          "</div>";
+      }
+
+      var stage = D.activeStage();
+      if (stage !== "working") { showSent(D.store.get("Delivered", { date: D.today() })); return; }
+
+      $("#files").addEventListener("change", function (e) {
+        var n = e.target.files.length, box = e.target.closest(".upload");
+        box.classList.toggle("has-file", n > 0);
+        box.querySelector(".upload-name").textContent = n ? (n === 1 ? e.target.files[0].name : n + " files ready") : "or click to choose · any file type";
+        $("#files-error").textContent = "";
+      });
+      $("#fill-demo").addEventListener("click", function () {
+        $("#link").value = "https://drive.google.com/drive/folders/kopi-senja-video-final";
+        $("#note").value = "Hi Kopi Senja! Here is the final 30s video in 9:16 and 1:1. I added your new logo at the end like you asked. Thank you for the fun project!";
+        $("#files-error").textContent = "";
+      });
+      $("#deliver-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var hasFile = $("#files").files.length > 0, link = $("#link").value.trim();
+        if (!hasFile && !link) {
+          $("#files-error").textContent = "Add your files or paste a link first.";
+          return;
+        }
+        var d = { date: D.today(), link: link, note: $("#note").value.trim() };
+        D.store.set("Delivered", d);
+        showSent(d);
+        D.toast("Work sent to " + A.client);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your survey profile · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="surveys">
+  <!-- 3f. Survey profile (private). Never shown on the public profile. -->
+  <main class="app-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="surveys.html">Surveys</a><span>›</span><span aria-current="page">Survey profile</span>
+    </nav>
+
+    <div class="two-col">
+      <section class="panel">
+        <form id="sp-form" novalidate>
+          <h1 class="detail-title">Your survey profile</h1>
+          <p class="panel-sub" style="font-size:15px">Only used to match you to surveys. Never shown on your public profile or to survey posters.</p>
+
+          <fieldset class="choice-row" style="margin-top:28px">
+            <legend>Gender</legend>
+            <label class="choice"><input type="radio" name="gender" value="Male"><span>Male</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Non-binary"><span>Non-binary</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Prefer not to say" checked><span>Prefer not to say</span></label>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <input id="dob" name="dob" type="date" max="2008-12-31">
+            </div>
+            <div class="field">
+              <label for="city">City you live in</label>
+              <input id="city" name="city" type="text" placeholder="e.g. Tangerang">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="uni">University + major</label>
+              <input id="uni" name="uni" type="text" placeholder="e.g. BINUS · International Business">
+            </div>
+            <div class="field">
+              <label for="semester">Semester</label>
+              <select id="semester" name="semester">
+                <option value="">Choose</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8+</option><option>Graduated</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="choice-row" style="margin-top:24px">
+            <legend>Religion <span style="font-weight:400;color:var(--muted)">(optional)</span></legend>
+            <label class="choice"><input type="radio" name="religion" value="Islam"><span>Islam</span></label>
+            <label class="choice"><input type="radio" name="religion" value="Protestant"><span>Protestant</span></label>
+            <label class="choice"><input type="radio" name="religion" value="Catholic"><span>Catholic</span></label>
+            <label class="choice"><input type="radio" name="religion" value="Hindu"><span>Hindu</span></label>
+            <label class="choice"><input type="radio" name="religion" value="Buddhist"><span>Buddhist</span></label>
+            <label class="choice"><input type="radio" name="religion" value="Konghucu"><span>Konghucu</span></label>
+            <label class="choice"><input type="radio" name="religion" value="Other"><span>Other</span></label>
+            <label class="choice"><input type="radio" name="religion" value="Prefer not to say" checked><span>Prefer not to say</span></label>
+          </fieldset>
+
+          <label class="check">
+            <input type="checkbox" id="agree" name="agree">
+            <span>I agree Dienst uses this to match me to surveys</span>
+          </label>
+          <p class="field-error" id="agree-error"></p>
+
+          <div class="form-foot">
+            <button class="btn btn-primary btn-pill" type="submit">Save</button>
+            <small>Change or delete it any time</small>
+            <button class="link-btn" type="button" id="delete" style="margin-left:auto">Delete my survey profile</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="stack sticky">
+        <section class="panel panel-dark">
+          <h2 style="font-size:18px">Why we ask</h2>
+          <ul class="side-list" style="margin-top:16px">
+            <li>A thesis may need, for example, students aged 18 to 22 in Jakarta.</li>
+            <li>Posters only see totals, never your name or answers next to it.</li>
+            <li>Groups under 30 people can't be targeted, so nobody gets singled out.</li>
+          </ul>
+        </section>
+        <section class="panel">
+          <p class="panel-sub" style="margin:0">Your public profile shows your name, skills, reviews and certificates. It never shows anything from this page.</p>
+          <a class="link-arrow" href="profile.html" style="margin-top:12px">See your public profile</a>
+        </section>
+      </aside>
+    </div>
+    <p class="demo-note app-note">Demo prototype: saved in this browser only.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 3f. Survey profile: saved in this browser (localStorage), nothing is sent
+    (function () {
+      var D = DIENST, form = document.getElementById("sp-form");
+      var saved = D.store.get("SurveyProfile", null);
+      if (saved) {
+        Object.keys(saved).forEach(function (k) {
+          var el = form.elements[k];
+          if (!el) return;
+          if (el.type === "checkbox") el.checked = !!saved[k];
+          else el.value = saved[k];
+        });
+      }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!form.agree.checked) {
+          document.getElementById("agree-error").textContent = "Tick the box so we can use this to match you.";
+          return;
+        }
+        document.getElementById("agree-error").textContent = "";
+        var data = {};
+        ["gender", "dob", "city", "uni", "semester", "religion", "agree"].forEach(function (k) {
+          var el = form.elements[k];
+          data[k] = el.type === "checkbox" ? el.checked : el.value;
+        });
+        D.store.set("SurveyProfile", data);
+        D.toast("Survey profile saved. Only used for matching.");
+      });
+      document.getElementById("delete").addEventListener("click", function () {
+        try { localStorage.removeItem("dienstSurveyProfile"); } catch (e) { /* ignore */ }
+        form.reset();
+        D.toast("Survey profile deleted.");
+      });
+    })();
+  </script>
+</body>
+</html>

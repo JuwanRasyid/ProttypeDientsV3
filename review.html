@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave a review · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="gigs">
+  <!-- 5b. Leave a review (student side: the student rates the client) -->
+  <main class="app-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="my-gigs.html">My gigs</a><span>›</span><span aria-current="page">Leave a review</span>
+    </nav>
+
+    <div class="two-col">
+      <section class="panel" id="review-box">
+        <form id="review-form" novalidate>
+          <h1 class="detail-title">How was <span class="js-client">Kopi Senja</span>?</h1>
+          <p class="detail-meta"><span class="js-gig">30s product video</span> · delivered <span class="js-date">5 Dec</span></p>
+
+          <fieldset style="border:0;padding:0;margin:28px 0 0">
+            <legend style="font-weight:600;font-size:14px;margin-bottom:6px">Overall</legend>
+            <div class="star-input big" id="overall">
+              <input type="radio" id="o5" name="overall" value="5"><label for="o5" title="5 stars">★</label>
+              <input type="radio" id="o4" name="overall" value="4"><label for="o4" title="4 stars">★</label>
+              <input type="radio" id="o3" name="overall" value="3"><label for="o3" title="3 stars">★</label>
+              <input type="radio" id="o2" name="overall" value="2"><label for="o2" title="2 stars">★</label>
+              <input type="radio" id="o1" name="overall" value="1"><label for="o1" title="1 star">★</label>
+            </div>
+          </fieldset>
+          <p class="field-error" id="stars-error"></p>
+
+          <div class="small-ratings" id="small-ratings"></div>
+
+          <div class="field">
+            <label for="text">Public review, shown on <span class="js-client">Kopi Senja</span>'s profile</label>
+            <textarea id="text" maxlength="400" placeholder="Clear brief, quick replies, paid on time..."></textarea>
+          </div>
+
+          <fieldset class="choice-row" style="margin-top:22px">
+            <legend>Would you work with them again? <span style="font-weight:400;color:var(--muted)">(private)</span></legend>
+            <label class="choice"><input type="radio" name="again" value="yes" checked><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="again" value="no"><span>No</span></label>
+          </fieldset>
+
+          <div class="form-foot">
+            <button class="btn btn-primary btn-pill" type="submit">Submit review</button>
+            <small><span class="js-client">Kopi Senja</span> rates you too. Both show once both are in.</small>
+          </div>
+        </form>
+      </section>
+
+      <aside class="stack sticky">
+        <section class="panel panel-dark">
+          <h2 style="font-size:18px">Ratings go both ways</h2>
+          <ul class="side-list" style="margin-top:16px">
+            <li>You rate the client, the client rates you.</li>
+            <li>Nobody sees a review until both are in, so it stays honest.</li>
+            <li>Then your verified work certificate is made.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+    <p class="demo-note app-note">Demo prototype: the client's review of you is sample text.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 5b. Leave a review (fake: saved in this browser, the client's review is sample data)
+    (function () {
+      var D = DIENST, A = D.activeGig, esc = D.esc;
+      function $(s) { return document.querySelector(s); }
+      var stage = D.activeStage();
+      var delivered = D.store.get("Delivered", null);
+
+      document.querySelectorAll(".js-client").forEach(function (el) { el.textContent = A.client; });
+      $(".js-gig").textContent = A.title;
+      $(".js-date").textContent = delivered ? delivered.date : D.today();
+
+      function starRow(name, label) {
+        var s = "";
+        for (var i = 5; i >= 1; i--) {
+          s += '<input type="radio" id="' + name + i + '" name="' + name + '" value="' + i + '"' + (i === 5 ? " checked" : "") + '><label for="' + name + i + '" title="' + i + ' stars">★</label>';
+        }
+        return "<div><span>" + label + '</span><span class="star-input">' + s + "</span></div>";
+      }
+      $("#small-ratings").innerHTML = starRow("brief", "Clear brief") + starRow("comms", "Communication") + starRow("feedback", "Fair feedback");
+
+      function showDone() {
+        var c = D.findCompleted("DN-0160");
+        $("#review-box").innerHTML =
+          '<div class="success">' +
+            '<div class="verify-icon done-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>' +
+            "<h2>Both reviews are in!</h2>" +
+            "<p>Here is what " + esc(A.client) + " said about you:</p>" +
+            '<div class="cert-quote" style="text-align:left;margin-top:18px">' + D.stars(5) + "<p>" + esc(c.quote) + "</p><small>" + esc(A.client) + " · " + esc(A.title) + "</small></div>" +
+            '<div class="form-foot"><a class="btn btn-primary btn-pill" href="certificate.html?id=DN-0160">See your certificate <span class="arrow">→</span></a>' +
+            '<a class="btn btn-outline btn-pill" href="profile.html">View my profile</a></div>' +
+          "</div>";
+      }
+
+      if (stage === "reviewed") { showDone(); return; }
+      if (stage !== "approved") {
+        $("#review-box").innerHTML =
+          '<div class="success"><h2>Not yet</h2><p>You can review ' + esc(A.client) + " after they approve your work for " + esc(A.title) + ".</p>" +
+          '<div class="form-foot"><a class="btn btn-primary btn-pill" href="' + (stage === "working" ? "deliver.html" : "my-gigs.html") + '">' +
+          (stage === "working" ? "Deliver work first" : "Back to My gigs") + "</a></div></div>";
+        return;
+      }
+
+      $("#review-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!document.querySelector('input[name="overall"]:checked')) {
+          $("#stars-error").textContent = "Pick an overall rating first.";
+          return;
+        }
+        D.store.set("Reviewed", true);
+        showDone();
+        D.toast("Review sent. Certificate created!");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      $("#overall").addEventListener("change", function () { $("#stars-error").textContent = ""; });
+    })();
+  </script>
+</body>
+</html>

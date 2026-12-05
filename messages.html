@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="messages">
+  <!-- 5a. Messages. Open one chat with messages.html?c=kopi-senja -->
+  <main class="app-main">
+    <div class="chat-app" id="chat-app">
+      <section class="chat-list" aria-label="Chats">
+        <div class="chat-list-head"><h1 style="font-size:24px">Messages</h1></div>
+        <ul class="chat-items" id="chat-items"></ul>
+      </section>
+
+      <section class="chat-main" aria-label="Conversation">
+        <div class="chat-top">
+          <button class="icon-btn chat-back" type="button" id="chat-back" aria-label="Back to chats">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="avatar" id="chat-avatar">KS</span>
+          <div><strong id="chat-name">Kopi Senja</strong><small id="chat-gig-small">Gig: 30s product video</small></div>
+          <span class="pill chat-gig" id="chat-gig">Gig: 30s product video</span>
+        </div>
+        <div class="bubbles" id="bubbles" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">Write a message</label>
+          <input id="chat-input" type="text" placeholder="Write a message..." autocomplete="off">
+          <button class="btn btn-primary btn-pill" type="submit">Send</button>
+        </form>
+      </section>
+    </div>
+    <p class="demo-note app-note">Demo prototype: clients reply automatically with sample messages.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 5a. Messages (fake: your messages are saved in this browser, replies are automatic)
+    (function () {
+      var D = DIENST, esc = D.esc;
+      function $(s) { return document.querySelector(s); }
+      var extra = D.store.get("Chats", {});        // messages you sent in the demo
+      var read = D.store.get("Read", []);
+      var param = new URLSearchParams(location.search).get("c");
+      var current = (D.chats.filter(function (c) { return c.id === param; })[0] || D.chats[0]).id;
+      var phone = window.matchMedia("(max-width: 760px)");
+
+      function chat(id) { return D.chats.filter(function (c) { return c.id === id; })[0]; }
+      function all(c) { return c.messages.concat(extra[c.id] || []); }
+
+      function renderList() {
+        $("#chat-items").innerHTML = D.chats.map(function (c) {
+          var msgs = all(c), last = msgs[msgs.length - 1];
+          var unread = c.unread && read.indexOf(c.id) === -1;
+          return '<li><button type="button" class="chat-item' + (c.id === current ? " selected" : "") + '" data-id="' + c.id + '">' +
+            '<span class="avatar">' + D.initials(c.name) + "</span>" +
+            "<span style=\"min-width:0\"><strong>" + esc(c.name) + "</strong><small>" + (last.from === "me" ? "You: " : "") + esc(last.text) + "</small></span>" +
+            '<span class="chat-time">' + esc(last.time) + (unread ? '<span class="unread-dot" aria-label="Unread"></span>' : "") + "</span>" +
+            "</button></li>";
+        }).join("");
+      }
+
+      function renderChat() {
+        var c = chat(current);
+        $("#chat-avatar").textContent = D.initials(c.name);
+        $("#chat-name").textContent = c.name;
+        $("#chat-gig").textContent = "Gig: " + c.gig;
+        $("#chat-gig-small").textContent = "Gig: " + c.gig;
+        $("#bubbles").innerHTML = all(c).map(function (m) {
+          return '<div class="bubble' + (m.from === "me" ? " me" : "") + '">' + esc(m.text) + "<small>" + esc(m.time) + "</small></div>";
+        }).join("");
+        $("#bubbles").scrollTop = $("#bubbles").scrollHeight;
+      }
+
+      function open(id, fromClick) {
+        current = id;
+        if (read.indexOf(id) === -1) { read.push(id); D.store.set("Read", read); }
+        // update the unread number in the top menu
+        var left = D.chats.filter(function (c) { return c.unread && read.indexOf(c.id) === -1; }).length;
+        var badge = document.querySelector(".pill-nav .nav-count");
+        if (badge) { if (left) badge.textContent = left; else badge.remove(); }
+        renderList();
+        renderChat();
+        history.replaceState(null, "", "?c=" + id);
+        if (fromClick || param) $("#chat-app").classList.add("open");
+        if (fromClick && !phone.matches) $("#chat-input").focus();
+      }
+
+      $("#chat-items").addEventListener("click", function (e) {
+        var b = e.target.closest(".chat-item");
+        if (b) open(b.getAttribute("data-id"), true);
+      });
+      $("#chat-back").addEventListener("click", function () { $("#chat-app").classList.remove("open"); });
+
+      var replyTurn = 0;
+      $("#chat-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = $("#chat-input"), text = input.value.trim();
+        if (!text) return;
+        var c = chat(current), now = new Date().toTimeString().slice(0, 5);
+        (extra[c.id] = extra[c.id] || []).push({ from: "me", text: text, time: now });
+        D.store.set("Chats", extra);
+        input.value = "";
+        renderChat(); renderList();
+
+        // fake "typing..." then a reply
+        var b = $("#bubbles");
+        b.insertAdjacentHTML("beforeend", '<div class="bubble typing" id="typing">' + esc(c.name) + " is typing...</div>");
+        b.scrollTop = b.scrollHeight;
+        var who = c.id;
+        setTimeout(function () {
+          var reply = c.replies[replyTurn++ % c.replies.length];
+          extra[who].push({ from: "them", text: reply, time: new Date().toTimeString().slice(0, 5) });
+          D.store.set("Chats", extra);
+          if (current === who) renderChat();
+          renderList();
+        }, 1400);
+      });
+
+      open(current, false);
+    })();
+  </script>
+</body>
+</html>

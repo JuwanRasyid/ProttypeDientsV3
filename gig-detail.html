@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gig details · Dienst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app" data-page="find">
+  <!-- 3c. Gig detail + apply. Which gig: gig-detail.html?id=coffee-logo -->
+  <main class="app-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="student-home.html">Find work</a><span>›</span><span aria-current="page" id="crumb-cat">Design</span>
+    </nav>
+
+    <div class="two-col">
+      <!-- Left: the gig and the application form -->
+      <div class="stack">
+        <article class="panel">
+          <div class="detail-meta" id="chips"></div>
+          <h1 class="detail-title" id="title" style="margin-top:12px">Logo for a coffee shop</h1>
+          <p class="detail-meta" id="meta">Posted 2 hours ago · Tangerang</p>
+
+          <div class="facts">
+            <div class="fact money"><strong id="price">Rp 750.000</strong><span>Fixed price · you keep 100%</span></div>
+            <div class="fact"><strong id="due">12 Dec</strong><span>Deadline</span></div>
+            <div class="fact"><strong class="small" id="deliverable">Logo files</strong><span>Final deliverable</span></div>
+          </div>
+
+          <div class="prose">
+            <h3>About this gig</h3>
+            <p id="about"></p>
+            <h3>What the final files should be</h3>
+            <ul class="ticks" id="brief"></ul>
+            <div class="tag-row" id="tags"></div>
+          </div>
+        </article>
+
+        <!-- Your application -->
+        <section class="panel" id="apply-box" aria-labelledby="apply-title">
+          <form id="apply-form" novalidate>
+            <h2 id="apply-title">Your application</h2>
+            <p class="panel-sub">Keep it short. Clients read many applications.</p>
+
+            <div class="field">
+              <label for="pitch">Why you? Short pitch</label>
+              <textarea id="pitch" name="pitch" maxlength="500" placeholder="Hi! I've made 3 logos for cafes in Tangerang. I can send a first draft in 3 days..."></textarea>
+              <div class="char-count"><span id="pitch-count">0</span> / 500</div>
+              <p class="field-error" id="pitch-error"></p>
+            </div>
+            <button type="button" class="link-btn" id="fill-pitch">Demo: write a pitch for me</button>
+
+            <label class="upload" for="sample">
+              <input type="file" id="sample" name="sample" accept="image/*,.pdf">
+              <span class="upload-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span>
+              <span class="upload-text"><strong>Attach a sample from your portfolio</strong><small class="upload-name">Optional · image or PDF</small></span>
+            </label>
+
+            <div class="form-foot">
+              <button class="btn btn-primary btn-pill" type="submit">Send application <span class="arrow">→</span></button>
+              <small id="apps-note">Uses 1 of your 10 weekly applications</small>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right: about the client -->
+      <aside class="stack sticky">
+        <section class="panel" aria-labelledby="client-title">
+          <h2 id="client-title" class="sr-only">About the client</h2>
+          <p class="panel-sub" style="margin:0 0 14px">About the client</p>
+          <div class="client-head">
+            <span class="avatar" id="client-avatar">KS</span>
+            <div><strong id="client-name">Kopi Senja</strong><small id="client-type">Coffee shop · Tangerang</small></div>
+          </div>
+          <p class="panel-sub" id="client-about" style="margin-top:14px"></p>
+          <ul class="kv" id="client-facts"></ul>
+          <a class="btn btn-outline btn-pill btn-block" href="messages.html" id="client-msg" style="margin-top:18px">Ask the client a question</a>
+        </section>
+
+        <section class="panel panel-dark">
+          <h2 style="font-size:18px">How getting paid works</h2>
+          <ul class="side-list" style="margin-top:16px">
+            <li>The client already paid. Dienst holds the money.</li>
+            <li>You deliver, the client approves within 3 days.</li>
+            <li>You keep 100% of the price, plus a certificate.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <section style="margin-top:28px" aria-labelledby="similar-title">
+      <div class="section-title"><h2 id="similar-title">More gigs like this</h2><a class="link-arrow" href="student-home.html">See all gigs</a></div>
+      <div class="rows" id="similar"></div>
+    </section>
+
+    <p class="demo-note app-note">Demo prototype: sample gigs and clients. Nothing is really sent.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/gig-detail.js"></script>
+</body>
+</html>
