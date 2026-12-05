@@ -27,7 +27,7 @@ Dienst (German and Dutch for "service") is a freelance platform where anyone can
 ## Rules the website must follow
 
 1. **Real work, not graded work.** No school assignments or exams. Org events, small businesses and personal projects only. Clients tick a box when posting a gig.
-2. **Only verified students do the work.** University students verify with their .ac.id email (6-digit code). High school graduates (18+) upload an ijazah or SKL plus a selfie, and the team approves them by hand. Under-18s come later, with parent consent.
+2. **Only verified students do the work.** University students verify with their .ac.id email (6-digit code). High school graduates (18+) upload an ijazah or SKL plus a photo of their KTP (no selfie), and the team approves them by hand. Later: an automatic selfie check. Under-18s come later, with parent consent.
 3. **Ratings go both ways.** Client and student rate each other. Both reviews show only after both are submitted.
 4. **The survey profile is private.** Gender, age, city and religion (optional) are only used to match surveys. They're never shown on the public profile. Groups under 30 people can't be targeted.
 5. **Payments are fake in the demo.** Checkout shows gig price + 10% fee, but no real money moves.

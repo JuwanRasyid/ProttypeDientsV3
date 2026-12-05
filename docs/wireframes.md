@@ -93,7 +93,7 @@ Both hero buttons go to **2a. Sign up**.
 
 - "Verify you graduated" · "for graduates 18+ without a university email"
 - Upload box: ijazah or SKL (photo or PDF)
-- Upload box: selfie holding your KTP ("we only check your name and age")
+- Upload box: photo of your KTP ("we only check your name and age"). No selfie in the MVP.
 - Button **Send for approval**
 - "The Dienst team checks it within 2 days. Under 18: coming later, with parent consent."
 

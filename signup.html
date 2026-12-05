@@ -104,14 +104,14 @@
           <form id="login-form" action="index.html" novalidate>
             <div class="field">
               <label for="li-email">Email</label>
-              <input id="li-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+              <input id="li-email" name="email" type="text" inputmode="email" autocomplete="email" placeholder="you@email.com">
               <p class="field-error" data-for="li-email"></p>
             </div>
 
             <div class="field">
               <label for="li-pass">Password</label>
               <div class="pass-wrap">
-                <input id="li-pass" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                <input id="li-pass" name="password" type="password" autocomplete="current-password" placeholder="Your password">
                 <button type="button" class="show-pass" aria-label="Show password">Show</button>
               </div>
               <p class="field-error" data-for="li-pass"></p>
@@ -123,7 +123,7 @@
             </div>
 
             <fieldset class="login-as">
-              <legend>Demo: log in as</legend>
+              <legend>Demo: any email and password work. Log in as</legend>
               <label><input type="radio" name="as" value="student" checked> <span>Student</span></label>
               <label><input type="radio" name="as" value="client"> <span>Client</span></label>
             </fieldset>

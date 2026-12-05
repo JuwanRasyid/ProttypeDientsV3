@@ -91,20 +91,28 @@
   }
 
   // ---------- Log in ----------
+  // DEMO MODE: any email and any password work (even a typo like "najwan@mail,com"),
+  // so the pitch never gets stuck on a login screen. Sign up still has its real checks.
+  function nameFromEmail(mail) {
+    var first = (mail.split("@")[0] || "").replace(/[^a-zA-Z]+/g, " ").trim();
+    if (!first) return "Demo user";
+    return first.split(" ").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(" ");
+  }
+
   var login = $("#login-form");
   if (login) {
     login.addEventListener("submit", function (e) {
       e.preventDefault();
       var mail = $("#li-email").value.trim();
-      var pass = $("#li-pass").value;
-      showError(login, "li-email", EMAIL_OK.test(mail) ? "" : "Please enter a valid email.");
-      showError(login, "li-pass", pass ? "" : "Please enter your password.");
-      if (!EMAIL_OK.test(mail) || !pass) return;
-
       var as = $('input[name="as"]:checked', login).value;
-      var user = loadUser();
-      if (!user || user.email !== mail) user = { name: as === "client" ? "Kopi Senja" : "Najwan R.", email: mail, role: as };
+
+      // If this email signed up earlier in this browser, use that name; otherwise make one from the email
+      var saved = loadUser();
+      var user = (saved && mail && saved.email === mail)
+        ? saved
+        : { name: mail ? nameFromEmail(mail) : (as === "client" ? "Kopi Senja" : "Najwan R."), email: mail || "demo@dienst.id" };
       user.role = as === "client" ? "client" : (user.role === "graduate" ? "graduate" : "student");
+      user.verified = true;
       saveUser(user);
       window.location.href = as === "client" ? "client-home.html" : "student-home.html";
     });
@@ -183,10 +191,10 @@
     grad.addEventListener("submit", function (e) {
       e.preventDefault();
       var ijazah = grad.ijazah.files.length > 0;
-      var selfie = grad.selfie.files.length > 0;
+      var ktp = grad.ktp.files.length > 0;
       showError(grad, "ijazah", ijazah ? "" : "Please upload your ijazah or SKL.");
-      showError(grad, "selfie", selfie ? "" : "Please upload a selfie holding your KTP.");
-      if (!ijazah || !selfie) return;
+      showError(grad, "ktp", ktp ? "" : "Please upload a photo of your KTP.");
+      if (!ijazah || !ktp) return;
 
       var user = loadUser();
       if (user) { user.pendingApproval = true; saveUser(user); }
