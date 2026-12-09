@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How we designed Dienst · Design plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dp">
+  <header class="dp-top">
+    <div class="container dp-top-in">
+      <a href="index.html" class="logo"><img src="images/logo-dienst.png" alt="Dienst" width="427" height="77"></a>
+      <a href="index.html" class="dp-back">Open the live demo →</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="dp-hero">
+      <p class="dp-eyebrow">Design plan</p>
+      <h1>How we designed Dienst</h1>
+      <p class="dp-lead">Before writing any code, we planned every page: who uses it, how they move through it, and what each screen contains. This page is that plan.</p>
+      <nav class="dp-jump"><a href="#sitemap">1. Sitemap</a><a href="#flows">2. User flows</a><a href="#screens">3. Wireframes (22 screens)</a></nav>
+    </section>
+
+    <section id="sitemap" class="dp-sec">
+      <h2>1. Sitemap</h2>
+      <p class="dp-sub">Everyone starts on the public pages. After sign up, you land on the student side or the client side.</p>
+      <div class="dp-map">
+        <div class="dp-node top">Public pages<small>Home · How it works · About us</small></div>
+        <div class="dp-down">↓</div>
+        <div class="dp-node top">Sign up / Log in<small>Student email check · Graduate 18+ check</small></div>
+        <div class="dp-down">↓</div>
+        <div class="dp-branches">
+          <div class="dp-node blue">Student side<small>Find work · Gig detail · Deliver · Surveys · Survey profile</small></div>
+          <div class="dp-node blue">Client side<small>My gigs · Post a gig · Review applicants · Checkout · Post a survey</small></div>
+        </div>
+        <div class="dp-down">↓</div>
+        <div class="dp-node dark">Shared by both<small>Messages · Reviews · Verified certificate · Student profile</small></div>
+      </div>
+    </section>
+
+    <section id="flows" class="dp-sec">
+      <h2>2. User flows</h2>
+      <p class="dp-sub">The two main journeys the demo shows. Click a step to jump to its wireframe.</p>
+      <div class="dp-flow"><p class="dp-who">Client</p><div class="dp-chips"><a href="#s1a" class="dp-chip">Home</a><span class="dp-arrow">→</span><a href="#s2a" class="dp-chip">Sign up</a><span class="dp-arrow">→</span><a href="#s4c" class="dp-chip">Post a gig</a><span class="dp-arrow">→</span><a href="#s4d" class="dp-chip">Review applicants</a><span class="dp-arrow">→</span><a href="#s4e" class="dp-chip">Checkout</a><span class="dp-arrow">→</span><a href="#s5b" class="dp-chip last">Approve & review</a></div></div>
+      <div class="dp-flow"><p class="dp-who">Student</p><div class="dp-chips"><a href="#s1a" class="dp-chip">Home</a><span class="dp-arrow">→</span><a href="#s2a" class="dp-chip">Sign up</a><span class="dp-arrow">→</span><a href="#s2b" class="dp-chip">Verify email</a><span class="dp-arrow">→</span><a href="#s3a" class="dp-chip">Find work</a><span class="dp-arrow">→</span><a href="#s3c" class="dp-chip">Apply</a><span class="dp-arrow">→</span><a href="#s3d" class="dp-chip">Deliver</a><span class="dp-arrow">→</span><a href="#s5b" class="dp-chip">Review</a><span class="dp-arrow">→</span><a href="#s5c" class="dp-chip last">Certificate</a></div></div>
+    </section>
+
+    <section id="screens" class="dp-sec">
+      <h2>3. Wireframes</h2>
+      <p class="dp-sub">A simple sketch of each screen and what goes on it. Names and numbers are demo data.</p>
+      <h3 class="dp-group">1. Public pages</h3><div class="dp-grid"><article class="dp-screen" id="s1a">
+  <div class="dp-sketch k-hero"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-row"><div class="wf-col"><i class="wl h" style="width:90%"></i><i class="wl h" style="width:70%"></i><i class="wl " style="width:80%"></i><div class="wf-row tight"><i class="wl btn"></i><i class="wl btn ghost"></i></div></div><div class="wf-orb"></div></div><div class="wf-row"><div class="wf-box"></div><div class="wf-box"></div><div class="wf-box"></div></div></div>
+  <div class="dp-info"><p class="dp-code">1a</p><h3>Home</h3><ul><li><b>Top menu</b> (public)</li><li><b>Hero</b> (two columns)</li><li><b>Three winners</b> (3 cards): Students "Earn + build proof" · Clients "Get it made, fixed price" · HR "Scout proven talent". Each has a "Learn more" link to How it works.</li><li><b>How it works</b> (4-step row): Post a gig → Pick a student → Approve &amp; rate → Review goes on their profile</li><li><b>Partners:</b> "Started at BINUS University" · 2 cards: Universities "give your students verified experience" / Companies "meet proven talent before you hire" · button <b>Become a partner</b> (goes to About us → Partner with us). Don't show partner logos until a partnership is real.</li><li><b>Final call:</b> "Ready to start?" + <b>Create free account</b></li><li><b>Footer</b></li></ul></div>
+</article><article class="dp-screen" id="s1b">
+  <div class="dp-sketch k-steps"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><i class="wl h" style="width:50%"></i><div class="wf-row"><div class="wf-box sm"></div><div class="wf-box sm"></div><div class="wf-box sm"></div><div class="wf-box sm"></div></div><div class="wf-row"><div class="wf-box"></div><div class="wf-box"></div></div><i class="wl " style="width:60%"></i></div>
+  <div class="dp-info"><p class="dp-code">1b</p><h3>How it works &amp; pricing</h3><ul><li>Top menu (How it works active)</li><li>Title "How Dienst works" + tabs: For clients / For students</li><li>Steps for clients: Post a gig → Pick a verified student → Pay, held until you approve → Approve or ask a revision</li><li>Steps for students: Verify your email → Build your profile → Apply to gigs → Deliver, get paid + reviewed</li><li>Pricing (2 cards): Students <b>Keep 100%</b> of the gig price · Clients <b>+10% fee</b> on top of the gig price</li><li>Quality guarantee: one free revision, or your money back</li><li>"Real work, not graded work": no school assignments or exams. OK: org events, small businesses, personal projects</li><li>FAQ (accordion): Who can hire a student? · How are students verified? · What if the work is late?</li><li>Final call "Try it on your next project" + <b>Create free account</b></li><li class="more">+ 1 more</li></ul></div>
+</article><article class="dp-screen" id="s1c">
+  <div class="dp-sketch k-hero"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-row"><div class="wf-col"><i class="wl h" style="width:90%"></i><i class="wl h" style="width:70%"></i><i class="wl " style="width:80%"></i><div class="wf-row tight"><i class="wl btn"></i><i class="wl btn ghost"></i></div></div><div class="wf-orb"></div></div><div class="wf-row"><div class="wf-box"></div><div class="wf-box"></div><div class="wf-box"></div></div></div>
+  <div class="dp-info"><p class="dp-code">1c</p><h3>About us</h3><ul><li>Top menu (About us active)</li><li>Headline <b>"Diamonds in the rough deserve a first chance."</b> · "No experience, no job. No job, no experience." · "Dienst means service in German and Dutch. Started September 2026."</li><li>Three cards: Students "experience + pocket money" · Clients "work at student rates, in Rupiah" · HR "talent with proof"</li><li>Where we are (steps): <b>BINUS pilot</b> (current) → Partner universities → Company partners + HR scouting</li><li>The team (3 photos): Muhammad Najwan Rasyid, CEO · Al-benedic Ryan Kristanoto, Website manager · Naufal Wira Abiyuda, HR and Law</li><li>Partner with us: 2 cards, For universities "verified experience for your students, report for your career centre" / For companies "post real projects, scout who does them best" · button <b>Talk to us</b></li><li>Footer</li></ul></div>
+</article></div>
+<h3 class="dp-group">2. Sign up</h3><div class="dp-grid"><article class="dp-screen" id="s2a">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">2a</p><h3>Sign up / Log in</h3><ul><li>Tabs: <b>Sign up</b> / Log in</li><li>Title "Create your account"</li><li>"I want to" (choose one of 3 cards): <b>Hire students</b> (any email) · <b>Work: university student</b> (.ac.id email) · <b>Work: graduate 18+</b> (ijazah or SKL)</li><li>Fields: Full name · Email · Password</li><li>Tick box: "I agree to the Terms: real work, not graded work"</li><li>Button <b>Continue</b></li><li>Where Continue goes: Hire students → <b>4b</b> (new client home) · University student → <b>2b</b> · Graduate → <b>2c</b></li></ul></div>
+</article><article class="dp-screen" id="s2b">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">2b</p><h3>Verify student email</h3><ul><li>"Check your student email" · "we sent a 6-digit code"</li><li>6 boxes for the code</li><li>Button <b>Verify</b> → goes to <b>3b</b> (new student home)</li><li>"Didn't get it? Send again"</li><li>"Next: Verified badge on your profile"</li></ul></div>
+</article><article class="dp-screen" id="s2c">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">2c</p><h3>Verify as a graduate (18+)</h3><ul><li>"Verify you graduated" · "for graduates 18+ without a university email"</li><li>Upload box: ijazah or SKL (photo or PDF)</li><li>Upload box: photo of your KTP ("we only check your name and age"). No selfie in the MVP.</li><li>Button <b>Send for approval</b></li><li>"The Dienst team checks it within 2 days. Under 18: coming later, with parent consent."</li></ul></div>
+</article></div>
+<h3 class="dp-group">3. Student side</h3><div class="dp-grid"><article class="dp-screen" id="s3a">
+  <div class="dp-sketch k-dash"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-row"><div class="wf-box sm"></div><div class="wf-box sm"></div><div class="wf-box sm"></div></div><div class="wf-dark"></div><div class="wf-rowline"></div><div class="wf-rowline"></div><div class="wf-rowline"></div></div>
+  <div class="dp-info"><p class="dp-code">3a</p><h3>Student home: Find work (desktop)</h3><ul><li>Top menu (student, Find work active)</li><li>3 stat cards: Earned this month <b>Rp 3,45 jt</b> · Rating <b>★ 4.8</b> · Gigs done <b>12</b></li><li>Dark navy panel: "Active gig · due 18 Dec" · <b>30s product video</b> · button <b>Deliver</b> (→ 3d)</li><li>Search bar "Search for gigs"</li><li>Tabs: <b>Best matches</b> / Most recent / Saved · on the right: "7 of 10 applications left"</li><li>Gig cards, e.g.</li><li>Clicking a card → 3c</li></ul></div>
+</article><article class="dp-screen" id="s3b">
+  <div class="dp-sketch k-phone"><div class="wf-phone"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl dot"></i></div><div class="wf-box sm"></div><i class="wl " style="width:80%"></i><div class="wf-rowline"></div><div class="wf-rowline"></div><div class="wf-tabs"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="dp-info"><p class="dp-code">3b</p><h3>Student home on a phone (brand-new account)</h3><ul><li>Phone top bar</li><li>Welcome card: "Welcome, Dimas!" · "Profile 40% done" · progress bar · <b>Finish profile</b></li><li>Empty state: "No reviews yet" · "Start with a small gig to get your first one."</li><li>Search bar</li><li>Gig cards: Poster for a HIMA event (Rp 250.000 · due 10 Dec · tag <b>Good first gig</b>) · Logo for a coffee shop (Rp 750.000 · due 12 Dec)</li><li>Bottom tab bar</li></ul></div>
+</article><article class="dp-screen" id="s3c">
+  <div class="dp-sketch k-twocol"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-row"><div class="wf-col wide"><i class="wl h" style="width:70%"></i><i class="wl " style="width:90%"></i><i class="wl " style="width:80%"></i><div class="wf-box"></div><div class="wf-box"></div></div><div class="wf-col"><div class="wf-box tall"></div></div></div></div>
+  <div class="dp-info"><p class="dp-code">3c</p><h3>Gig detail + apply</h3><ul><li>Top menu (student)</li><li>Left (2/3 width):</li><li>Right (1/3): About the client · Payment verified · ★★★★★ 4.9 · 3 reviews from students · 12 gigs posted · 9 hired · Member since Oct 2026</li></ul></div>
+</article><article class="dp-screen" id="s3d">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">3d</p><h3>Deliver work</h3><ul><li>Top menu (student, My gigs active)</li><li>Breadcrumb "My gigs › 30s product video" · title "Deliver your work" · "Due 18 Dec · Rp 1.200.000"</li><li>Upload box: "Drop files or paste a link" (a Google Drive link is fine)</li><li>Note box "Short note to the client"</li><li>Button <b>Send for approval</b></li><li>"Client has 3 days to approve or ask for 1 revision"</li></ul></div>
+</article><article class="dp-screen" id="s3e">
+  <div class="dp-sketch k-dash"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-row"><div class="wf-box sm"></div><div class="wf-box sm"></div><div class="wf-box sm"></div></div><div class="wf-dark"></div><div class="wf-rowline"></div><div class="wf-rowline"></div><div class="wf-rowline"></div></div>
+  <div class="dp-info"><p class="dp-code">3e</p><h3>Surveys tab: answer and earn</h3><ul><li>Top menu (student, Surveys active)</li><li>3 stat cards: Earned from surveys <b>Rp 85.000</b> · Answer quality <b>98%</b> · Surveys done <b>17</b></li><li>"Matched to your private survey profile · Edit" (Edit → 3f)</li><li>Survey rows (title · type · minutes · spots left · pay · <b>Start</b>):</li><li>"Paid after the poster checks your answers. Rushed or random answers lower your quality score."</li></ul></div>
+</article><article class="dp-screen" id="s3f">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">3f</p><h3>Survey profile (private)</h3><ul><li>Top menu (student, Surveys active)</li><li>Title "Your survey profile" · "Only used to match you to surveys. Never shown on your public profile or to survey posters."</li><li>Gender: Male · Female · Non-binary · <b>Prefer not to say</b> (default)</li><li>Fields: Date of birth · City you live in · University + major · Semester</li><li>Religion (optional): Islam · Protestant · Catholic · Hindu · Buddhist · Konghucu · Other · <b>Prefer not to say</b> (default)</li><li>Tick box "I agree Dienst uses this to match me to surveys"</li><li>Button <b>Save</b> · "Change or delete it any time"</li></ul></div>
+</article></div>
+<h3 class="dp-group">4. Client side</h3><div class="dp-grid"><article class="dp-screen" id="s4a">
+  <div class="dp-sketch k-twocol"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-row"><div class="wf-col wide"><i class="wl h" style="width:70%"></i><i class="wl " style="width:90%"></i><i class="wl " style="width:80%"></i><div class="wf-box"></div><div class="wf-box"></div></div><div class="wf-col"><div class="wf-box tall"></div></div></div></div>
+  <div class="dp-info"><p class="dp-code">4a</p><h3>Client home: my gigs</h3><ul><li>Top menu (client, My gigs active)</li><li>Left (2/3): "Your gigs"</li><li>Right (1/3): Your client rating ★ 4.9 (3 reviews) · Tip "Clear briefs get better work"</li></ul></div>
+</article><article class="dp-screen" id="s4b">
+  <div class="dp-sketch k-empty"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><div class="wf-ill"></div><i class="wl h" style="width:60%"></i><i class="wl " style="width:75%"></i><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">4b</p><h3>Client home (brand-new account)</h3><ul><li>Top menu (client)</li><li>Empty state: illustration · "Post your first gig" · "what you need, the deadline, your budget" · <b>Post a gig</b> (→ 4c) · "Ideas: event poster · logo · product video"</li></ul></div>
+</article><article class="dp-screen" id="s4c">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">4c</p><h3>Post a gig</h3><ul><li>Top menu (client)</li><li>Title "Post a gig"</li><li>Title field (e.g. "Poster for our HIMA event")</li><li>"What do you need?" chips: Design · Video · Slides · Writing · Other</li><li>Description box</li><li>Final deliverable field (e.g. "1 A3 poster as PNG + PDF")</li><li>Fixed price (Rp) · Deadline</li><li>Tick box: "This is not graded coursework" (required)</li><li>Live total: "You pay: price + 10% fee" → e.g. <b>Rp 275.000</b> for a Rp 250.000 gig</li><li class="more">+ 1 more</li></ul></div>
+</article><article class="dp-screen" id="s4d">
+  <div class="dp-sketch k-list"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><i class="wl h" style="width:45%"></i><div class="wf-rowline av"></div><div class="wf-rowline av"></div><div class="wf-rowline av"></div><div class="wf-rowline av"></div></div>
+  <div class="dp-info"><p class="dp-code">4d</p><h3>Review applicants + hire</h3><ul><li>Top menu (client)</li><li>Breadcrumb "My gigs › 10 Instagram posts" · "6 applicants"</li><li>Applicant rows (avatar · name · badge · stats · short pitch · <b>Message</b> · <b>Hire</b>):</li><li><b>Hire</b> → 4e</li></ul></div>
+</article><article class="dp-screen" id="s4e">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">4e</p><h3>Checkout (fake in the demo)</h3><ul><li>Title "Confirm and pay"</li><li>Gig box: 10 Instagram posts · Najwan R. · due 20 Dec</li><li>Gig price Rp 900.000 · Service fee 10% Rp 90.000 · <b>Total Rp 990.000</b></li><li>Pay with: QRIS · Bank transfer · E-wallet</li><li>Button <b>Pay Rp 990.000</b> (no real payment, just go to a "Paid" screen)</li><li>"Dienst holds the money until you approve the work"</li></ul></div>
+</article><article class="dp-screen" id="s4f">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">4f</p><h3>Post a survey</h3><ul><li>Top menu (client)</li><li>Title "Get respondents"</li><li>Survey title · Link to your Google Form</li><li>"Who should answer?" chips: Age 18–25 · Major · University · City · Gender · Semester · Religion</li><li>"Groups under 30 people can't be targeted, so nobody gets singled out"</li><li>3 boxes: Respondents 100 · Pay each Rp 5.000 · Minutes 8</li><li>Tick box "Add a check question to catch random answers"</li><li>Total: "100 × Rp 5.000 + 10% fee" = <b>Rp 550.000</b></li><li>Button <b>Post survey</b> · "Only verified students answer"</li></ul></div>
+</article></div>
+<h3 class="dp-group">5. Shared screens</h3><div class="dp-grid"><article class="dp-screen" id="s5a">
+  <div class="dp-sketch k-chat"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-row"><div class="wf-col narrow"><div class="wf-rowline av"></div><div class="wf-rowline av"></div><div class="wf-rowline av"></div></div><div class="wf-col wide"><i class="wf-bub l"></i><i class="wf-bub r"></i><i class="wf-bub l"></i><div class="wf-field"></div></div></div></div>
+  <div class="dp-info"><p class="dp-code">5a</p><h3>Messages</h3><ul><li>Top menu (student or client, Messages active)</li><li>Left: list of chats (Kopi Senja · HIMA IBM · Dimas A.)</li><li>Right: which gig this chat is about ("Gig: Logo for a coffee shop") · message bubbles · "Write a message..." box at the bottom</li></ul></div>
+</article><article class="dp-screen" id="s5b">
+  <div class="dp-sketch k-form"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-card"><i class="wl h" style="width:60%"></i><i class="wl " style="width:80%"></i><div class="wf-field"></div><div class="wf-field"></div><div class="wf-field"></div><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">5b</p><h3>Leave a review (both sides)</h3><ul><li>"How did Najwan do?" · "Pitch deck · delivered 14 Dec"</li><li>Overall stars (big)</li><li>3 small star ratings: Quality · On time · Communication</li><li>"Public review, shown on his profile": text box</li><li>"Would you hire him again? (private)": Yes / No</li><li>Button <b>Submit review</b></li><li>"Najwan rates you too. Both show once both are in."</li><li>After both submit, a certificate is created (5c).</li></ul></div>
+</article><article class="dp-screen" id="s5c">
+  <div class="dp-sketch k-cert"><div class="wf-card cert"><i class="wl " style="width:40%"></i><i class="wl h" style="width:70%"></i><i class="wl " style="width:55%"></i><div class="wf-row"><div class="wf-box sm"></div><div class="wf-box sm"></div></div><i class="wl stars"></i><i class="wl btn wide"></i></div></div>
+  <div class="dp-info"><p class="dp-code">5c</p><h3>Verified work certificate (link for LinkedIn)</h3><ul><li>"Dienst · Verified work certificate"</li><li>Title <b>30s product video</b> · "Made by Najwan R. · Verified BINUS student"</li><li>2 boxes: Client Kopi Senja · Delivered 18 Nov 2026</li><li>★★★★★ 5.0 · what the client said · image of the work</li><li>"Certificate ID DN-0142 · anyone with this link can check it is real"</li><li>Button <b>Add to LinkedIn</b></li><li>The certificate appears in the student's work history (5d).</li></ul></div>
+</article><article class="dp-screen" id="s5d">
+  <div class="dp-sketch k-twocol"><div class="wf-nav"><i class="wl logo"></i><span></span><i class="wl s"></i><i class="wl s"></i><i class="wl btn"></i></div><div class="wf-row"><div class="wf-col wide"><i class="wl h" style="width:70%"></i><i class="wl " style="width:90%"></i><i class="wl " style="width:80%"></i><div class="wf-box"></div><div class="wf-box"></div></div><div class="wf-col"><div class="wf-box tall"></div></div></div></div>
+  <div class="dp-info"><p class="dp-code">5d</p><h3>Student profile (what clients see)</h3><ul><li>Top menu (client)</li><li>Header: photo · <b>Najwan R.</b> · "Verified student · BINUS · Tangerang" · <b>Message</b> · <b>Invite</b></li><li>Left column: ★ 4.8 · 12 reviews · 100% on time · 12 certificates · Skills: Canva, PowerPoint, Video edit · Education: BINUS · International Business</li><li>Right column: "Designer: pitch decks, brochures &amp; video" · about me · Portfolio (3 images) · Work history:</li><li>Never show survey profile data (gender, religion and so on) here.</li></ul></div>
+</article></div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="images/logo-dienst.png" alt="Dienst" width="427" height="77"></a>
+      <nav aria-label="Footer"><a href="index.html">Live demo</a><a href="design.html">Design plan</a></nav>
+      <small>© 2026 Dienst · Demo prototype</small>
+    </div>
+  </footer>
+</body>
+</html>
